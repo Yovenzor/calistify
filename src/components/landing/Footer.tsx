@@ -12,6 +12,7 @@ const COLUMNS = [
       { label: "Features", href: "#features" },
       { label: "Skill tree", href: "#skills" },
       { label: "Progress", href: "#progress" },
+      { label: "Pricing", href: "#pricing" },
       { label: "FAQ", href: "#faq" },
     ],
   },

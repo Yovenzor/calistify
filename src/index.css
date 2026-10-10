@@ -158,3 +158,33 @@
     border: 1px solid color-mix(in oklab, var(--border) 80%, transparent);
   }
 }
+
+/* Kinetic type: seamless horizontal ticker used on the landing page. */
+@keyframes calistify-marquee {
+  from {
+    transform: translateX(0);
+  }
+  to {
+    transform: translateX(-50%);
+  }
+}
+
+.marquee-track {
+  animation: calistify-marquee 42s linear infinite;
+}
+
+.marquee-mask {
+  mask-image: linear-gradient(
+    to right,
+    transparent,
+    #000 8%,
+    #000 92%,
+    transparent
+  );
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .marquee-track {
+    animation: none;
+  }
+}
