@@ -1,0 +1,153 @@
+import { Reveal, SectionHeading } from "@/components/landing/Reveal";
+import { Badge } from "@/components/ui/badge";
+import { TRACKS, type SkillStatus, type TrackId } from "@/lib/calisthenics";
+import { motion, AnimatePresence } from "framer-motion";
+import { Check, Lock, Target } from "lucide-react";
+import { useState } from "react";
+
+const DEMO_STATES: Record<TrackId, SkillStatus[]> = {
+  push: ["mastered", "mastered", "training", "locked", "locked"],
+  pull: ["mastered", "mastered", "training", "locked", "locked"],
+  handstand: ["mastered", "training", "locked", "locked", "locked"],
+  core: ["mastered", "training", "training", "locked", "locked"],
+  legs: ["mastered", "mastered", "training", "locked", "locked"],
+};
+
+function NodeState({ status }: { status: SkillStatus }) {
+  if (status === "mastered") {
+    return (
+      <span className="flex size-7 items-center justify-center rounded-full bg-primary text-primary-foreground">
+        <Check className="size-4" />
+      </span>
+    );
+  }
+  if (status === "training") {
+    return (
+      <span className="flex size-7 items-center justify-center rounded-full border-2 border-primary text-primary">
+        <Target className="size-3.5" />
+      </span>
+    );
+  }
+  return (
+    <span className="flex size-7 items-center justify-center rounded-full border border-border text-muted-foreground/70">
+      <Lock className="size-3.5" />
+    </span>
+  );
+}
+
+export function SkillsSection() {
+  const [active, setActive] = useState<TrackId>("pull");
+  const track = TRACKS.find((t) => t.id === active) ?? TRACKS[0];
+  const states = DEMO_STATES[track.id];
+
+  return (
+    <section id="skills" className="scroll-mt-24 bg-muted/40 py-20 sm:py-24">
+      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+        <SectionHeading
+          eyebrow="Skill tree"
+          title="Five tracks from first rep to full skill"
+          description="Every track is a ladder of standards you can actually test. Train the node in front of you — Calistify keeps the state of the whole tree."
+        />
+
+        <div className="mt-10 grid gap-6 lg:grid-cols-[240px_1fr]">
+          <Reveal>
+            <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+              {TRACKS.map((t) => {
+                const isActive = t.id === active;
+                return (
+                  <button
+                    key={t.id}
+                    type="button"
+                    onClick={() => setActive(t.id)}
+                    className={`w-full shrink-0 rounded-xl border px-4 py-3 text-left transition-colors ${
+                      isActive
+                        ? "border-primary/50 bg-card"
+                        : "border-border/70 bg-transparent hover:bg-card/60"
+                    }`}
+                  >
+                    <span className="block text-sm font-bold tracking-tight">
+                      {t.name}
+                    </span>
+                    <span className="mt-0.5 block text-xs text-muted-foreground">
+                      {t.description}
+                    </span>
+                  </button>
+                );
+              })}
+            </div>
+          </Reveal>
+
+          <Reveal delay={0.1}>
+            <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-7">
+              <div className="flex items-center justify-between gap-3">
+                <h3 className="text-lg font-bold tracking-tight">
+                  {track.name} progression
+                </h3>
+                <Badge
+                  variant="outline"
+                  className="border-border/80 text-muted-foreground"
+                >
+                  Tier {track.skills.length} ladder
+                </Badge>
+              </div>
+
+              <AnimatePresence mode="wait">
+                <motion.ol
+                  key={track.id}
+                  initial={{ opacity: 0, y: 10 }}
+                  animate={{ opacity: 1, y: 0 }}
+                  exit={{ opacity: 0, y: -8 }}
+                  transition={{ duration: 0.3 }}
+                  className="mt-6 grid gap-3 sm:grid-cols-5"
+                >
+                  {track.skills.map((skill, i) => {
+                    const status = states[i] ?? "locked";
+                    return (
+                      <li
+                        key={skill.id}
+                        className={`relative flex flex-col rounded-xl border p-4 ${
+                          status === "locked"
+                            ? "border-border/60 bg-background/40"
+                            : "border-border/80 bg-background"
+                        }`}
+                      >
+                        <div className="flex items-center justify-between gap-2">
+                          <span className="text-[11px] font-bold tabular-nums text-muted-foreground">
+                            T{skill.tier}
+                          </span>
+                          <NodeState status={status} />
+                        </div>
+                        <p
+                          className={`mt-3 text-sm font-bold leading-tight tracking-tight ${
+                            status === "locked" ? "text-muted-foreground" : ""
+                          }`}
+                        >
+                          {skill.name}
+                        </p>
+                        <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
+                          {skill.cue}
+                        </p>
+                      </li>
+                    );
+                  })}
+                </motion.ol>
+              </AnimatePresence>
+
+              <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-border/70 pt-4 text-xs text-muted-foreground">
+                <span className="flex items-center gap-2">
+                  <Check className="size-3.5 text-primary" /> Mastered
+                </span>
+                <span className="flex items-center gap-2">
+                  <Target className="size-3.5 text-primary" /> In training
+                </span>
+                <span className="flex items-center gap-2">
+                  <Lock className="size-3.5" /> Locked
+                </span>
+              </div>
+            </div>
+          </Reveal>
+        </div>
+      </div>
+    </section>
+  );
+}

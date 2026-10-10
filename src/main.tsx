@@ -12,6 +12,11 @@ import "./index.css";
 const Landing = lazy(() => import("./pages/Landing.tsx"));
 const AuthPage = lazy(() => import("./pages/Auth.tsx"));
 const Dashboard = lazy(() => import("./pages/Dashboard.tsx"));
+const DashboardOverview = lazy(() => import("./pages/dashboard/Overview.tsx"));
+const LogWorkout = lazy(() => import("./pages/dashboard/LogWorkout.tsx"));
+const DashboardHistory = lazy(() => import("./pages/dashboard/History.tsx"));
+const DashboardRecords = lazy(() => import("./pages/dashboard/Records.tsx"));
+const DashboardSkills = lazy(() => import("./pages/dashboard/Skills.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
 // Simple loading fallback for route transitions
@@ -126,11 +131,20 @@ createRoot(document.getElementById("root")!).render(
               <Route
                 path="/dashboard"
                 element={
-                  <RequireAuth>
+                  <RequireAuth
+                    title="Sign in to open your training log"
+                    description="Your sessions, personal records and skill tree live behind sign-in — you'll come straight back here."
+                  >
                     <Dashboard />
                   </RequireAuth>
                 }
-              />
+              >
+                <Route index element={<DashboardOverview />} />
+                <Route path="log" element={<LogWorkout />} />
+                <Route path="history" element={<DashboardHistory />} />
+                <Route path="records" element={<DashboardRecords />} />
+                <Route path="skills" element={<DashboardSkills />} />
+              </Route>
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>

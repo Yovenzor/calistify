@@ -21,11 +21,9 @@ function readTheme(): Theme {
  * `dark` / `light` class on <html>, and remembers the choice.
  */
 export function useTheme() {
-  const [theme, setTheme] = useState<Theme>("dark");
-
-  useEffect(() => {
-    setTheme(readTheme());
-  }, []);
+  const [theme, setTheme] = useState<Theme>(() =>
+    typeof document === "undefined" ? "dark" : readTheme(),
+  );
 
   useEffect(() => {
     const root = document.documentElement;

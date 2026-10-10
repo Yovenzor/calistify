@@ -7,11 +7,18 @@
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Calistify Hub</title>
-</head>
-
-
-<body>
-  <div id="root"></div>
+</head>  <body>
+    <script>
+      // Apply the saved theme before first paint to avoid a flash.
+      try {
+        var savedTheme = localStorage.getItem("calistify-theme");
+        if (savedTheme === "light") {
+          document.documentElement.classList.remove("dark");
+          document.documentElement.classList.add("light");
+        }
+      } catch (e) {}
+    </script>
+    <div id="root"></div>
   <script type="module" src="/src/main.tsx"></script>
 </body>
 

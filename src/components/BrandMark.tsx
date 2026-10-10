@@ -1,16 +1,21 @@
+import type { ComponentProps } from "react";
 import { cn } from "@/lib/utils";
 
 /**
  * The Calistify mark, inlined so it takes the theme's accent colors
  * (accent tile + knocked-out glyph) instead of shipping a fixed fill.
  */
-export function BrandMark({ className }: { className?: string }) {
+export function BrandMark({
+  className,
+  ...props
+}: ComponentProps<"svg">) {
   return (
     <svg
       viewBox="0 0 96.81 96.81"
       className={cn("size-8 shrink-0", className)}
       aria-hidden="true"
       focusable="false"
+      {...props}
     >
       <rect width="96.81" height="96.81" rx="18" fill="var(--primary)" />
       <g fill="var(--primary-foreground)">
