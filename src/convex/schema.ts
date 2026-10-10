@@ -32,12 +32,55 @@ const schema = defineSchema(
       role: v.optional(roleValidator), // role of the user. do not remove
     }).index("email", ["email"]), // index for the email. do not remove or modify
 
-    // add other tables here
+    // Calistify: a logged training session with its exercise entries.
+    workouts: defineTable({
+      userId: v.string(),
+      date: v.number(), // epoch ms of the session (noon-normalised)
+      title: v.string(),
+      durationMinutes: v.optional(v.number()),
+      notes: v.optional(v.string()),
+      exercises: v.array(
+        v.object({
+          exerciseId: v.string(),
+          name: v.string(),
+          category: v.string(),
+          sets: v.array(
+            v.object({
+              reps: v.optional(v.number()),
+              holdSeconds: v.optional(v.number()),
+              addedWeightKg: v.optional(v.number()),
+            }),
+          ),
+        }),
+      ),
+    }).index("by_user_date", ["userId", "date"]),
 
-    // tableName: defineTable({
-    //   ...
-    //   // table fields
-    // }).index("by_field", ["field"])
+    // Calistify: best-ever value per exercise per unit, derived on save.
+    personalRecords: defineTable({
+      userId: v.string(),
+      exerciseId: v.string(),
+      exerciseName: v.string(),
+      value: v.number(),
+      unit: v.union(v.literal("reps"), v.literal("seconds"), v.literal("kg")),
+      achievedAt: v.number(),
+      previousValue: v.optional(v.number()),
+    })
+      .index("by_user", ["userId"])
+      .index("by_user_exercise_unit", ["userId", "exerciseId", "unit"]),
+
+    // Calistify: per-user status of each node in the skill tree.
+    skillProgress: defineTable({
+      userId: v.string(),
+      skillId: v.string(),
+      status: v.union(
+        v.literal("locked"),
+        v.literal("training"),
+        v.literal("mastered"),
+      ),
+      updatedAt: v.number(),
+    })
+      .index("by_user", ["userId"])
+      .index("by_user_skill", ["userId", "skillId"])
   },
   {
     schemaValidation: false,
