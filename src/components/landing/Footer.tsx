@@ -1,9 +1,6 @@
-import { BrandMark } from "@/components/BrandMark";
 import { Reveal } from "@/components/landing/Reveal";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/hooks/use-auth";
 import { ArrowRight } from "lucide-react";
-import { Link } from "react-router";
 
 const COLUMNS = [
   {
@@ -17,37 +14,45 @@ const COLUMNS = [
     ],
   },
   {
-    title: "Start",
+    title: "App",
     links: [
-      { label: "Create account", href: "/auth" },
-      { label: "Sign in", href: "/auth" },
-      { label: "Dashboard", href: "/dashboard" },
+      { label: "Get the app", href: "#get" },
+      { label: "Pricing", href: "#pricing" },
+      { label: "FAQ", href: "#faq" },
     ],
   },
 ];
 
 export function Footer() {
-  const { isAuthenticated } = useAuth();
-
   return (
     <footer>
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
-        <Reveal className="relative overflow-hidden rounded-3xl border border-border/80 bg-card px-6 py-14 text-center sm:px-12 sm:py-16">
+        <Reveal
+          id="get"
+          className="relative overflow-hidden rounded-3xl border border-border/80 bg-card px-6 py-14 text-center scroll-mt-24 sm:px-12 sm:py-16"
+        >
           <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[100px]" />
           <div className="relative">
-            <h2 className="mx-auto max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
+            <img
+              src="/assets/logo-transparent.png"
+              alt="Calistify"
+              className="mx-auto size-14 object-contain"
+              width={56}
+              height={56}
+            />
+            <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
               Your first PR is one session away.
             </h2>
             <p className="mx-auto mt-4 max-w-xl text-sm leading-6 text-muted-foreground sm:text-base">
-              Set up your log in under a minute, then let every set you record
-              do the talking.
+              Calistify is a free mobile app. Download it, set up your log in
+              under a minute, then let every set you record do the talking.
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-11 px-6 text-[15px]">
-                <Link to={isAuthenticated ? "/dashboard" : "/auth"}>
-                  {isAuthenticated ? "Open your dashboard" : "Start tracking free"}
+                <a href="#pricing">
+                  View pricing
                   <ArrowRight className="size-4" />
-                </Link>
+                </a>
               </Button>
               <Button
                 asChild
@@ -63,14 +68,20 @@ export function Footer() {
 
         <div className="mt-14 grid gap-10 border-t border-border/70 py-10 sm:grid-cols-[1.4fr_1fr_1fr]">
           <div>
-            <Link to="/" className="flex items-center gap-2.5">
-              <BrandMark className="size-8" />
+            <a href="/" className="flex items-center gap-2.5">
+              <img
+                src="/assets/logo-transparent.png"
+                alt="Calistify"
+                className="size-8 object-contain"
+                width={32}
+                height={32}
+              />
               <span className="text-[15px] font-bold tracking-tight">
                 Calistify
               </span>
-            </Link>
+            </a>
             <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
-              A calisthenics training log for reps, holds, personal records and
+              A calisthenics training app for reps, holds, personal records and
               the long road to your next skill.
             </p>
           </div>
@@ -83,21 +94,12 @@ export function Footer() {
               <ul className="mt-4 space-y-2.5">
                 {column.links.map((link) => (
                   <li key={link.label}>
-                    {link.href.startsWith("/") ? (
-                      <Link
-                        to={link.href}
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                      >
-                        {link.label}
-                      </Link>
-                    ) : (
-                      <a
-                        href={link.href}
-                        className="text-sm text-muted-foreground transition-colors hover:text-foreground"
-                      >
-                        {link.label}
-                      </a>
-                    )}
+                    <a
+                      href={link.href}
+                      className="text-sm text-muted-foreground transition-colors hover:text-foreground"
+                    >
+                      {link.label}
+                    </a>
                   </li>
                 ))}
               </ul>

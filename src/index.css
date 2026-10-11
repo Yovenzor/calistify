@@ -117,12 +117,16 @@
   html {
     scroll-behavior: smooth;
     scroll-padding-top: 5.5rem;
+    /* No horizontal scroll on mobile — clipped, not hidden, so
+       position: sticky / scroll behaviour is untouched. */
+    overflow-x: clip;
   }
   * {
     @apply border-border outline-ring/50;
   }
   body {
     @apply bg-background text-foreground;
+    overflow-x: clip;
     font-family: "Inter", ui-sans-serif, system-ui, -apple-system,
       "Segoe UI", sans-serif;
     -webkit-font-smoothing: antialiased;

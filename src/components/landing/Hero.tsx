@@ -1,9 +1,7 @@
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/hooks/use-auth";
 import { motion } from "framer-motion";
 import { Check, Flame, TrendingUp } from "lucide-react";
-import { Link } from "react-router";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -20,8 +18,6 @@ const FACTS = [
 ];
 
 export function Hero() {
-  const { isAuthenticated } = useAuth();
-
   return (
     <section className="relative overflow-hidden">
       <div className="pointer-events-none absolute -top-48 left-1/2 h-[30rem] w-[52rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[130px]" />
@@ -57,9 +53,7 @@ export function Hero() {
 
           <div className="mt-8 flex flex-col gap-3 sm:flex-row">
             <Button asChild size="lg" className="h-11 px-6 text-[15px]">
-              <Link to={isAuthenticated ? "/dashboard" : "/auth"}>
-                {isAuthenticated ? "Open your dashboard" : "Start tracking free"}
-              </Link>
+              <a href="#get">Get the app</a>
             </Button>
             <Button
               asChild

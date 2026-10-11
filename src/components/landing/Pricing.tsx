@@ -1,9 +1,7 @@
 import { Reveal, SectionHeading } from "@/components/landing/Reveal";
 import { Badge } from "@/components/ui/badge";
 import { Button } from "@/components/ui/button";
-import { useAuth } from "@/hooks/use-auth";
 import { Check, Minus } from "lucide-react";
-import { Link } from "react-router";
 
 const TIERS = [
   {
@@ -16,10 +14,10 @@ const TIERS = [
       "Automatic personal records",
       "Full skill tree — 24 standards",
       "Streaks and weekly volume",
-      "Works on phone and desktop",
+      "iPhone & Android",
     ],
     missing: ["Advanced analytics", "Data export"],
-    cta: "Start tracking",
+    cta: "Get the app",
     featured: false,
   },
   {
@@ -42,8 +40,6 @@ const TIERS = [
 ];
 
 export function Pricing() {
-  const { isAuthenticated } = useAuth();
-
   return (
     <section
       id="pricing"
@@ -118,13 +114,9 @@ export function Pricing() {
                   variant={tier.featured ? "default" : "outline"}
                   className="mt-7 h-11 w-full text-[15px]"
                 >
-                  <Link to={isAuthenticated ? "/dashboard" : "/auth"}>
-                    {isAuthenticated
-                      ? "Open dashboard"
-                      : tier.featured
-                        ? "Start with Pro"
-                        : tier.cta}
-                  </Link>
+                  <a href="#get">
+                    {tier.featured ? "Get Pro in the app" : tier.cta}
+                  </a>
                 </Button>
               </div>
             </Reveal>
