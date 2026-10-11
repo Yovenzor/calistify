@@ -1,5 +1,6 @@
 import type { ReactNode } from "react";
 import { ArrowLeft } from "lucide-react";
+import { useLanguage } from "@/i18n";
 
 /** Minimal chrome for the static site pages: logo, back link, footer. */
 export function SitePage({
@@ -15,6 +16,9 @@ export function SitePage({
   updated?: string;
   children: ReactNode;
 }) {
+  const { dict } = useLanguage();
+  const year = new Date().getFullYear();
+
   return (
     <div className="min-h-screen bg-background">
       <header className="border-border/70 bg-background/80 sticky top-0 z-40 border-b backdrop-blur-xl">
@@ -37,7 +41,7 @@ export function SitePage({
             className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors"
           >
             <ArrowLeft className="size-4" />
-            Back to site
+            {dict.site.backToSite}
           </a>
         </div>
       </header>
@@ -55,7 +59,9 @@ export function SitePage({
           </p>
         ) : null}
         {updated ? (
-          <p className="mt-3 text-xs text-muted-foreground">Last updated: {updated}</p>
+          <p className="mt-3 text-xs text-muted-foreground">
+            {dict.site.lastUpdated}: {updated}
+          </p>
         ) : null}
 
         <div className="mt-10 space-y-9">{children}</div>
@@ -63,18 +69,18 @@ export function SitePage({
 
       <footer className="border-border/70 border-t">
         <div className="text-muted-foreground mx-auto flex max-w-3xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs sm:flex-row sm:px-8">
-          <p>© {new Date().getFullYear()} Calistify. Train hard, log honestly.</p>
+          <p>{dict.footer.copyright(year)}</p>
           <p>
             <a href="/guide" className="hover:text-foreground transition-colors">
-              User guide
+              {dict.footer.userGuide}
             </a>
             {" · "}
             <a href="/terms" className="hover:text-foreground transition-colors">
-              Terms
+              {dict.footer.terms}
             </a>
             {" · "}
             <a href="/privacy" className="hover:text-foreground transition-colors">
-              Privacy
+              {dict.footer.privacy}
             </a>
           </p>
         </div>

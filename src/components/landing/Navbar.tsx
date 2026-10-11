@@ -1,25 +1,30 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Menu, Moon, Sun, X } from "lucide-react";
+import { ArrowUpRight, Check, Languages, Menu, Moon, Sun, X } from "lucide-react";
 import { AnimatePresence, motion } from "framer-motion";
 import { Button } from "@/components/ui/button";
+import {
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
+} from "@/components/ui/dropdown-menu";
 import { useTheme } from "@/hooks/use-theme";
-
-const LINKS = [
-  { label: "Features", href: "#features" },
-  { label: "Skill tree", href: "#skills" },
-  { label: "Progress", href: "#progress" },
-  { label: "FAQ", href: "#faq" },
-];
+import { LANGUAGES, useLanguage, type LangCode } from "@/i18n";
 
 export function Navbar() {
   const { theme, setTheme } = useTheme();
+  const { lang, setLang, dict } = useLanguage();
   const [open, setOpen] = useState(false);
+  const [showLangs, setShowLangs] = useState(false);
 
   // Lock background scroll and allow Escape while the mobile menu is open.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") setOpen(false);
+      if (e.key === "Escape") {
+        setOpen(false);
+        setShowLangs(false);
+      }
     };
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
@@ -28,6 +33,18 @@ export function Navbar() {
       window.removeEventListener("keydown", onKey);
     };
   }, [open]);
+
+  const closeMenu = () => {
+    setOpen(false);
+    setShowLangs(false);
+  };
+
+  const pickLang = (code: LangCode) => {
+    setLang(code);
+    setShowLangs(false);
+  };
+
+  const current = LANGUAGES.find((l) => l.code === lang) ?? LANGUAGES[0];
 
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3 sm:px-5">
@@ -48,7 +65,12 @@ export function Navbar() {
           </a>
 
           <nav className="hidden items-center gap-1 md:flex">
-            {LINKS.map((link) => (
+            {[
+              { label: dict.nav.features, href: "#features" },
+              { label: dict.nav.skillTree, href: "#skills" },
+              { label: dict.nav.progress, href: "#progress" },
+              { label: dict.nav.faq, href: "#faq" },
+            ].map((link) => (
               <a
                 key={link.href}
                 href={link.href}
@@ -60,24 +82,53 @@ export function Navbar() {
           </nav>
 
           <div className="flex items-center gap-2">
+            {/* Desktop language picker */}
+            <DropdownMenu>
+              <DropdownMenuTrigger asChild>
+                <Button
+                  variant="ghost"
+                  size="icon"
+                  className="hidden md:inline-flex"
+                  aria-label={dict.nav.language}
+                >
+                  <Languages />
+                </Button>
+              </DropdownMenuTrigger>
+              <DropdownMenuContent align="end" className="min-w-44">
+                {LANGUAGES.map((l) => (
+                  <DropdownMenuItem
+                    key={l.code}
+                    onClick={() => setLang(l.code)}
+                    className="gap-3"
+                  >
+                    <span className="text-base leading-none">{l.flag}</span>
+                    <span className="flex-1">{l.label}</span>
+                    {l.code === lang && (
+                      <Check className="text-primary size-4" />
+                    )}
+                  </DropdownMenuItem>
+                ))}
+              </DropdownMenuContent>
+            </DropdownMenu>
+
             <Button
               variant="ghost"
               size="icon"
               className="hidden md:inline-flex"
-              aria-label="Toggle theme"
+              aria-label={dict.nav.darkMode}
               onClick={() => setTheme(theme === "dark" ? "light" : "dark")}
             >
               <Sun className="hidden dark:block" />
               <Moon className="dark:hidden" />
             </Button>
             <Button asChild className="hidden sm:inline-flex">
-              <a href="#get">Get the app</a>
+              <a href="#get">{dict.nav.getTheApp}</a>
             </Button>
             <Button
               variant="ghost"
               size="icon"
               className="md:hidden"
-              aria-label={open ? "Close menu" : "Open menu"}
+              aria-label={open ? dict.nav.closeMenu : dict.nav.openMenu}
               aria-expanded={open}
               onClick={() => setOpen((v) => !v)}
             >
@@ -96,7 +147,7 @@ export function Navbar() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                onClick={() => setOpen(false)}
+                onClick={closeMenu}
                 aria-hidden="true"
                 className="fixed inset-0 bg-background/70 backdrop-blur-sm md:hidden"
               />
@@ -111,11 +162,16 @@ export function Navbar() {
                 className="border-border/70 bg-background fixed bottom-3 left-3 right-3 top-[4.5rem] z-30 flex flex-col rounded-3xl border p-6 md:hidden sm:left-5 sm:right-5 sm:top-[5rem]"
               >
                 <nav className="flex flex-col">
-                  {LINKS.map((link, i) => (
+                  {[
+                    { label: dict.nav.features, href: "#features" },
+                    { label: dict.nav.skillTree, href: "#skills" },
+                    { label: dict.nav.progress, href: "#progress" },
+                    { label: dict.nav.faq, href: "#faq" },
+                  ].map((link, i) => (
                     <motion.a
                       key={link.href}
                       href={link.href}
-                      onClick={() => setOpen(false)}
+                      onClick={closeMenu}
                       initial={{ opacity: 0, x: -14 }}
                       animate={{ opacity: 1, x: 0 }}
                       transition={{
@@ -131,9 +187,61 @@ export function Navbar() {
                 </nav>
 
                 <div className="mt-auto space-y-3 pt-6">
+                  {/* Inline language list */}
+                  <AnimatePresence>
+                    {showLangs && (
+                      <motion.div
+                        initial={{ opacity: 0, height: 0 }}
+                        animate={{ opacity: 1, height: "auto" }}
+                        exit={{ opacity: 0, height: 0 }}
+                        transition={{ duration: 0.22 }}
+                        className="overflow-hidden"
+                      >
+                        <div className="border-border/70 mb-3 max-h-64 space-y-1 overflow-y-auto rounded-xl border p-1.5">
+                          {LANGUAGES.map((l) => (
+                            <button
+                              key={l.code}
+                              type="button"
+                              onClick={() => pickLang(l.code)}
+                              aria-pressed={l.code === lang}
+                              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${
+                                l.code === lang
+                                  ? "bg-primary/10 text-primary"
+                                  : "hover:bg-card"
+                              }`}
+                            >
+                              <span className="text-base leading-none">
+                                {l.flag}
+                              </span>
+                              <span className="flex-1">{l.label}</span>
+                              {l.code === lang && (
+                                <Check className="size-4" />
+                              )}
+                            </button>
+                          ))}
+                        </div>
+                      </motion.div>
+                    )}
+                  </AnimatePresence>
+
                   <Button
                     variant="outline"
                     className="h-12 w-full justify-between px-5 text-[15px]"
+                    aria-expanded={showLangs}
+                    onClick={() => setShowLangs((v) => !v)}
+                  >
+                    <span className="flex items-center gap-2.5">
+                      <span className="text-base leading-none">
+                        {current.flag}
+                      </span>
+                      {current.label}
+                    </span>
+                    <Languages className="text-muted-foreground size-4" />
+                  </Button>
+                  <Button
+                    variant="outline"
+                    className="h-12 w-full justify-between px-5 text-[15px]"
+                    aria-label={dict.nav.darkMode}
                     onClick={() =>
                       setTheme(theme === "dark" ? "light" : "dark")
                     }
@@ -141,12 +249,12 @@ export function Navbar() {
                     <span className="flex items-center gap-2.5">
                       <Sun className="hidden size-4 dark:block" />
                       <Moon className="dark:hidden size-4" />
-                      {theme === "dark" ? "Light mode" : "Dark mode"}
+                      {theme === "dark" ? dict.nav.lightMode : dict.nav.darkMode}
                     </span>
                   </Button>
                   <Button asChild className="h-12 w-full text-[15px]">
-                    <a href="#get" onClick={() => setOpen(false)}>
-                      Download the app
+                    <a href="#get" onClick={closeMenu}>
+                      {dict.nav.downloadTheApp}
                     </a>
                   </Button>
                 </div>

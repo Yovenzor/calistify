@@ -6,6 +6,7 @@ import {
   type ChartConfig,
 } from "@/components/ui/chart";
 import { Badge } from "@/components/ui/badge";
+import { useLanguage } from "@/i18n";
 import { ArrowUpRight } from "lucide-react";
 import { Area, AreaChart, XAxis, YAxis } from "recharts";
 
@@ -28,40 +29,39 @@ const chartConfig = {
   volume: { label: "Volume", color: "var(--chart-1)" },
 } satisfies ChartConfig;
 
-const RECORDS = [
-  { name: "Pull-up", value: "12", unit: "reps", delta: "+2", when: "This week" },
-  { name: "L-Sit", value: "41", unit: "sec", delta: "+6s", when: "Last week" },
-  { name: "Pistol Squat", value: "8", unit: "per leg", delta: "+3", when: "This week" },
-  { name: "Hollow Body", value: "75", unit: "sec", delta: "+15s", when: "2 weeks ago" },
-];
-
-const STATS = [
-  { label: "Weekly volume", value: "1,264", suffix: "reps" },
-  { label: "Current streak", value: "18", suffix: "days" },
-  { label: "Sessions logged", value: "146", suffix: "total" },
-];
+const STAT_VALUES = ["1,264", "18", "146"];
 
 export function ProgressSection() {
+  const { dict } = useLanguage();
+  const p = dict.progress;
+
+  const records = [
+    { name: dict.moves.pullUp, value: "12", unit: p.units.reps, delta: "+2", when: p.when.thisWeek },
+    { name: dict.moves.lSit, value: "41", unit: p.units.sec, delta: "+6s", when: p.when.lastWeek },
+    { name: dict.moves.pistolSquat, value: "8", unit: p.units.perLeg, delta: "+3", when: p.when.thisWeek },
+    { name: dict.moves.hollowBody, value: "75", unit: p.units.sec, delta: "+15s", when: p.when.twoWeeksAgo },
+  ];
+
   return (
     <section id="progress" className="scroll-mt-24 border-t border-border/70 py-20 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <div className="grid gap-12 lg:grid-cols-2 lg:items-center lg:gap-16">
           <div>
             <SectionHeading
-              eyebrow="Progress"
-              title="Strength you can watch compound"
-              description="Calistify scores every set the moment you save it, then rolls the work up into weekly volume, streaks and per-exercise bests."
+              eyebrow={p.eyebrow}
+              title={p.title}
+              description={p.description}
             />
 
             <div className="mt-8 grid grid-cols-3 gap-4">
-              {STATS.map((stat, i) => (
+              {p.stats.map((stat, i) => (
                 <Reveal key={stat.label} delay={i * 0.08}>
                   <div className="rounded-2xl border border-border/70 bg-card p-4">
                     <p className="text-xs text-muted-foreground">
                       {stat.label}
                     </p>
                     <p className="mt-1.5 text-2xl font-bold tabular-nums tracking-tight">
-                      {stat.value}
+                      {STAT_VALUES[i]}
                     </p>
                     <p className="text-xs text-muted-foreground">
                       {stat.suffix}
@@ -77,10 +77,10 @@ export function ProgressSection() {
               <div className="flex items-center justify-between gap-3">
                 <div>
                   <h3 className="text-sm font-bold tracking-tight">
-                    Weekly volume
+                    {p.chartTitle}
                   </h3>
                   <p className="text-xs text-muted-foreground">
-                    Total scored reps, last 12 weeks
+                    {p.chartSubtitle}
                   </p>
                 </div>
                 <Badge className="border-transparent bg-primary/10 text-primary hover:bg-primary/10">
@@ -129,7 +129,7 @@ export function ProgressSection() {
               </ChartContainer>
 
               <div className="mt-5 grid gap-2 border-t border-border/70 pt-4 sm:grid-cols-2">
-                {RECORDS.map((record) => (
+                {records.map((record) => (
                   <div
                     key={record.name}
                     className="flex items-center justify-between gap-3 rounded-xl border border-border/70 bg-background/50 px-3.5 py-2.5"

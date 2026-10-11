@@ -1,25 +1,28 @@
 import { Button } from "@/components/ui/button";
+import { useLanguage } from "@/i18n";
 import { Flame } from "lucide-react";
 
-const PRODUCT = [
-  { label: "Features", href: "#features" },
-  { label: "Skill tree", href: "#skills" },
-  { label: "Progress", href: "#progress" },
-  { label: "FAQ", href: "#faq" },
-];
-
-const RESOURCES = [
-  { label: "User guide", href: "/guide" },
-  { label: "Get the app", href: "#get" },
-];
-
-const LEGAL = [
-  { label: "Terms of service", href: "/terms" },
-  { label: "Privacy policy", href: "/privacy" },
-];
-
 export function Footer() {
+  const { dict } = useLanguage();
+  const f = dict.footer;
   const year = new Date().getFullYear();
+
+  const product = [
+    { label: dict.nav.features, href: "#features" },
+    { label: dict.nav.skillTree, href: "#skills" },
+    { label: dict.nav.progress, href: "#progress" },
+    { label: dict.nav.faq, href: "#faq" },
+  ];
+
+  const resources = [
+    { label: f.userGuide, href: "/guide" },
+    { label: f.getTheApp, href: "#get" },
+  ];
+
+  const legal = [
+    { label: f.terms, href: "/terms" },
+    { label: f.privacy, href: "/privacy" },
+  ];
 
   return (
     <footer id="get" className="scroll-mt-24">
@@ -31,21 +34,20 @@ export function Footer() {
           <div className="relative">
             <span className="bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold">
               <Flame className="size-3.5" />
-              Available now
+              {f.badge}
             </span>
             <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
-              Start your first session today
+              {f.title}
             </h2>
             <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-6 sm:text-base">
-              Download it, set up your log in under a minute, and let the PRs
-              stack up on their own.
+              {f.body}
             </p>
             <div className="mt-8 flex flex-col items-center gap-3">
               <Button asChild size="lg" className="h-12 w-full text-[15px] sm:w-auto">
-                <a href="/auth">Download the app</a>
+                <a href="/auth">{f.downloadCta}</a>
               </Button>
               <Button asChild size="lg" variant="outline" className="h-12 w-full text-[15px] sm:w-auto">
-                <a href="/guide">Check the user guide</a>
+                <a href="/guide">{f.guideCta}</a>
               </Button>
             </div>
           </div>
@@ -66,18 +68,17 @@ export function Footer() {
               />
             </a>
             <p className="text-muted-foreground mt-4 text-sm leading-6">
-              The calisthenics training log that keeps score. Log sessions,
-              track PRs, unlock skills.
+              {f.tagline}
             </p>
           </div>
 
-          <nav aria-label="Product">
+          <nav aria-label={f.product}>
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em]">
-              Product
+              {f.product}
             </h3>
             <ul className="mt-4 space-y-3">
-              {PRODUCT.map((link) => (
-                <li key={link.label}>
+              {product.map((link) => (
+                <li key={link.href}>
                   <a
                     href={link.href}
                     className="text-muted-foreground hover:text-foreground text-sm transition-colors"
@@ -89,13 +90,13 @@ export function Footer() {
             </ul>
           </nav>
 
-          <nav aria-label="Resources">
+          <nav aria-label={f.resources}>
             <h3 className="text-xs font-semibold uppercase tracking-[0.16em]">
-              Resources
+              {f.resources}
             </h3>
             <ul className="mt-4 space-y-3">
-              {RESOURCES.map((link) => (
-                <li key={link.label}>
+              {resources.map((link) => (
+                <li key={link.href}>
                   <a
                     href={link.href}
                     className="text-muted-foreground hover:text-foreground text-sm transition-colors"
@@ -110,10 +111,10 @@ export function Footer() {
 
         {/* Legal — separated by a line */}
         <div className="border-border/70 flex flex-col gap-4 border-t py-6 sm:flex-row sm:items-center sm:justify-between">
-          <nav aria-label="Legal" className="flex items-center gap-6">
-            {LEGAL.map((link) => (
+          <nav aria-label={f.legal} className="flex items-center gap-6">
+            {legal.map((link) => (
               <a
-                key={link.label}
+                key={link.href}
                 href={link.href}
                 className="text-muted-foreground hover:text-foreground text-sm transition-colors"
               >
@@ -122,7 +123,7 @@ export function Footer() {
             ))}
           </nav>
           <p className="text-muted-foreground text-xs">
-            © {year} Calistify. Train hard, log honestly.
+            {f.copyright(year)}
           </p>
         </div>
       </div>

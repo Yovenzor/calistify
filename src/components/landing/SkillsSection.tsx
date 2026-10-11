@@ -1,5 +1,6 @@
 import { Reveal, SectionHeading } from "@/components/landing/Reveal";
 import { Badge } from "@/components/ui/badge";
+import { useLanguage } from "@/i18n";
 import { TRACKS, type SkillStatus, type TrackId } from "@/lib/calisthenics";
 import { motion, AnimatePresence } from "framer-motion";
 import { Check, Lock, Target } from "lucide-react";
@@ -36,17 +37,24 @@ function NodeState({ status }: { status: SkillStatus }) {
 }
 
 export function SkillsSection() {
+  const { dict } = useLanguage();
   const [active, setActive] = useState<TrackId>("pull");
   const track = TRACKS.find((t) => t.id === active) ?? TRACKS[0];
   const states = DEMO_STATES[track.id];
+  const trackCopy = dict.skills.tracks[track.id];
+  // The dict's per-track skill keys exactly match the TRACKS skill ids.
+  const skillsCopy = trackCopy.skills as Record<
+    string,
+    { name: string; cue: string }
+  >;
 
   return (
     <section id="skills" className="scroll-mt-24 bg-muted/40 py-20 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <SectionHeading
-          eyebrow="Skill tree"
-          title="Five tracks from first rep to full skill"
-          description="Every track is a ladder of standards you can actually test. Train the node in front of you — Calistify keeps the state of the whole tree."
+          eyebrow={dict.skills.eyebrow}
+          title={dict.skills.title}
+          description={dict.skills.description}
         />
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[240px_1fr]">
@@ -66,10 +74,10 @@ export function SkillsSection() {
                     }`}
                   >
                     <span className="block text-sm font-bold tracking-tight">
-                      {t.name}
+                      {dict.skills.tracks[t.id].name}
                     </span>
                     <span className="mt-0.5 hidden text-xs text-muted-foreground lg:block">
-                      {t.description}
+                      {dict.skills.tracks[t.id].description}
                     </span>
                   </button>
                 );
@@ -81,13 +89,13 @@ export function SkillsSection() {
             <div className="rounded-2xl border border-border/70 bg-card p-5 sm:p-7">
               <div className="flex items-center justify-between gap-3">
                 <h3 className="text-lg font-bold tracking-tight">
-                  {track.name} progression
+                  {dict.skills.progression(trackCopy.name)}
                 </h3>
                 <Badge
                   variant="outline"
                   className="border-border/80 text-muted-foreground"
                 >
-                  Tier {track.skills.length} ladder
+                  {dict.skills.tierLadder(track.skills.length)}
                 </Badge>
               </div>
 
@@ -102,6 +110,7 @@ export function SkillsSection() {
                 >
                   {track.skills.map((skill, i) => {
                     const status = states[i] ?? "locked";
+                    const copy = skillsCopy[skill.id];
                     return (
                       <li
                         key={skill.id}
@@ -126,10 +135,10 @@ export function SkillsSection() {
                             <span className="text-[11px] font-bold tabular-nums text-muted-foreground sm:hidden">
                               T{skill.tier}
                             </span>
-                            {skill.name}
+                            {copy.name}
                           </p>
                           <p className="mt-1 text-xs leading-5 text-muted-foreground sm:mt-1.5">
-                            {skill.cue}
+                            {copy.cue}
                           </p>
                         </div>
                       </li>
@@ -140,13 +149,13 @@ export function SkillsSection() {
 
               <div className="mt-6 flex flex-wrap gap-x-5 gap-y-2 border-t border-border/70 pt-4 text-xs text-muted-foreground">
                 <span className="flex items-center gap-2">
-                  <Check className="size-3.5 text-primary" /> Mastered
+                  <Check className="size-3.5 text-primary" /> {dict.skills.mastered}
                 </span>
                 <span className="flex items-center gap-2">
-                  <Target className="size-3.5 text-primary" /> In training
+                  <Target className="size-3.5 text-primary" /> {dict.skills.inTraining}
                 </span>
                 <span className="flex items-center gap-2">
-                  <Lock className="size-3.5" /> Locked
+                  <Lock className="size-3.5" /> {dict.skills.locked}
                 </span>
               </div>
             </div>
