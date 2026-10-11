@@ -25,11 +25,11 @@ export function SitePage({
             className="flex items-center"
           >
             <img
-              src="/assets/logo-transparent.png"
+              src="/assets/logo-transparent.png?v=2"
               alt="Calistify"
-              className="h-9 w-auto sm:h-10"
-              width={86}
-              height={40}
+              className="h-10 w-auto sm:h-12"
+              width={103}
+              height={48}
             />
           </a>
           <a
