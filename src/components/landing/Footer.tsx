@@ -25,7 +25,8 @@ export function Footer() {
     <footer id="get" className="scroll-mt-24">
       {/* CTA band */}
       <div className="mx-auto w-full max-w-6xl px-5 pt-20 sm:px-8 sm:pt-24">
-        <div className="surface-grid relative overflow-hidden rounded-3xl border border-border/80 bg-card px-6 py-14 text-center sm:px-12">
+        <div className="relative overflow-hidden rounded-3xl border border-border/80 bg-card px-6 py-14 text-center sm:px-12">
+          <div className="surface-grid pointer-events-none absolute inset-0" />
           <div className="pointer-events-none absolute -top-24 left-1/2 h-64 w-[36rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[110px]" />
           <div className="relative">
             <span className="bg-primary/10 text-primary inline-flex items-center gap-2 rounded-full px-3 py-1.5 text-xs font-semibold">
@@ -59,9 +60,9 @@ export function Footer() {
               <img
                 src="/assets/logo-transparent.png?v=2"
                 alt="Calistify"
-                className="h-10 w-auto"
-                width={86}
-                height={40}
+                className="h-9 w-auto"
+                width={77}
+                height={36}
               />
             </a>
             <p className="text-muted-foreground mt-4 text-sm leading-6">
