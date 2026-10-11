@@ -18,6 +18,8 @@ export function Navbar() {
   const [showLangs, setShowLangs] = useState(false);
 
   // Lock background scroll and allow Escape while the mobile menu is open.
+  // Both <html> and <body> must be locked: mobile browsers scroll the
+  // document element, so a body-only lock lets the page scroll behind the menu.
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
@@ -26,9 +28,11 @@ export function Navbar() {
         setShowLangs(false);
       }
     };
+    document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
     window.addEventListener("keydown", onKey);
     return () => {
+      document.documentElement.style.overflow = "";
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
@@ -147,10 +151,11 @@ export function Navbar() {
                 animate={{ opacity: 1 }}
                 exit={{ opacity: 0 }}
                 transition={{ duration: 0.2 }}
-                onClick={closeMenu}
-                aria-hidden="true"
-                className="fixed inset-0 bg-background/70 backdrop-blur-sm md:hidden"
-              />
+              onClick={closeMenu}
+              aria-hidden="true"
+              style={{ touchAction: "none" }}
+              className="fixed inset-0 bg-background/70 backdrop-blur-sm md:hidden"
+            />
 
               {/* Full-height menu sheet */}
               <motion.div
@@ -159,7 +164,7 @@ export function Navbar() {
                 animate={{ opacity: 1, y: 0 }}
                 exit={{ opacity: 0, y: -10 }}
                 transition={{ duration: 0.22 }}
-                className="border-border/70 bg-background fixed bottom-3 left-3 right-3 top-[4.5rem] z-30 flex flex-col rounded-3xl border p-6 md:hidden sm:left-5 sm:right-5 sm:top-[5rem]"
+                className="border-border/70 bg-background fixed bottom-3 left-3 right-3 top-[4.5rem] z-30 flex flex-col overflow-y-auto overscroll-contain rounded-3xl border p-6 md:hidden sm:left-5 sm:right-5 sm:top-[5rem]"
               >
                 <nav className="flex flex-col">
                   {[
@@ -197,7 +202,7 @@ export function Navbar() {
                         transition={{ duration: 0.22 }}
                         className="overflow-hidden"
                       >
-                        <div className="border-border/70 mb-3 max-h-64 space-y-1 overflow-y-auto rounded-xl border p-1.5">
+                        <div className="border-border/70 mb-3 max-h-64 space-y-1 overflow-y-auto overscroll-contain rounded-xl border p-1.5">
                           {LANGUAGES.map((l) => (
                             <button
                               key={l.code}
