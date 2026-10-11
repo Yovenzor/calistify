@@ -27,9 +27,9 @@ export function Navbar() {
             <img
               src="/assets/logo-transparent.png"
               alt="Calistify"
-              className="h-8 w-8 object-contain sm:h-9 sm:w-9"
-              width={36}
-              height={36}
+              className="h-9 w-9 object-contain sm:h-10 sm:w-10"
+              width={40}
+              height={40}
             />
           </a>
 

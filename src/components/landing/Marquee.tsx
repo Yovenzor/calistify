@@ -31,7 +31,7 @@ function Row() {
 /** Endless ticker of movements — the "vocabulary" of the sport. */
 export function Marquee() {
   return (
-    <div className="w-[108%] -translate-x-[3.33%] -rotate-[0.7deg] border-y border-border/70 bg-muted/30 py-4">
+    <div className="my-4 w-[107%] -translate-x-[3.3%] rotate-[1.1deg] border-y border-border/70 bg-muted/30 py-4">
       <div className="marquee-mask overflow-hidden">
         <div className="marquee-track flex w-max">
           <Row />
