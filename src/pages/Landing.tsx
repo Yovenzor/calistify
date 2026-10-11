@@ -1,12 +1,13 @@
+import { Anywhere } from "@/components/landing/Anywhere";
+import { Compare } from "@/components/landing/Compare";
+import { Faq } from "@/components/landing/Faq";
 import { Features } from "@/components/landing/Features";
 import { Footer } from "@/components/landing/Footer";
 import { Hero } from "@/components/landing/Hero";
 import { Manifesto } from "@/components/landing/Manifesto";
 import { Marquee } from "@/components/landing/Marquee";
 import { Navbar } from "@/components/landing/Navbar";
-import { Pricing } from "@/components/landing/Pricing";
 import { ProgressSection } from "@/components/landing/ProgressSection";
-import { Proof } from "@/components/landing/Proof";
 import { SkillsSection } from "@/components/landing/SkillsSection";
 import { motion } from "framer-motion";
 
@@ -26,8 +27,9 @@ export default function Landing() {
         <SkillsSection />
         <ProgressSection />
         <Manifesto />
-        <Pricing />
-        <Proof />
+        <Compare />
+        <Anywhere />
+        <Faq />
       </main>
       <Footer />
     </motion.div>

@@ -9,16 +9,21 @@ const COLUMNS = [
       { label: "Features", href: "#features" },
       { label: "Skill tree", href: "#skills" },
       { label: "Progress", href: "#progress" },
-      { label: "Pricing", href: "#pricing" },
       { label: "FAQ", href: "#faq" },
     ],
   },
   {
-    title: "App",
+    title: "Resources",
     links: [
+      { label: "User guide", href: "/guide" },
       { label: "Get the app", href: "#get" },
-      { label: "Pricing", href: "#pricing" },
-      { label: "FAQ", href: "#faq" },
+    ],
+  },
+  {
+    title: "Legal",
+    links: [
+      { label: "Terms of service", href: "/terms" },
+      { label: "Privacy policy", href: "/privacy" },
     ],
   },
 ];
@@ -26,7 +31,7 @@ const COLUMNS = [
 export function Footer() {
   return (
     <footer>
-      <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
+      <div className="mx-auto w-full max-w-6xl px-5 pt-24 sm:px-8 sm:pt-28">
         <Reveal
           id="get"
           className="relative overflow-hidden rounded-3xl border border-border/80 bg-card px-6 py-14 text-center scroll-mt-24 sm:px-12 sm:py-16"
@@ -49,8 +54,8 @@ export function Footer() {
             </p>
             <div className="mt-8 flex flex-col items-center justify-center gap-3 sm:flex-row">
               <Button asChild size="lg" className="h-11 px-6 text-[15px]">
-                <a href="#pricing">
-                  View pricing
+                <a href="/guide">
+                  Read the user guide
                   <ArrowRight className="size-4" />
                 </a>
               </Button>
@@ -66,19 +71,16 @@ export function Footer() {
           </div>
         </Reveal>
 
-        <div className="mt-14 grid gap-10 border-t border-border/70 py-10 sm:grid-cols-[1.4fr_1fr_1fr]">
+        <div className="mt-14 grid gap-10 border-t border-border/70 py-10 sm:grid-cols-2 lg:grid-cols-[1.6fr_1fr_1fr_1fr]">
           <div>
-            <a href="/" className="flex items-center gap-2.5">
+            <a href="/" aria-label="Calistify home" className="flex items-center">
               <img
                 src="/assets/logo-transparent.png"
                 alt="Calistify"
-                className="size-8 object-contain"
-                width={32}
-                height={32}
+                className="size-9 object-contain"
+                width={36}
+                height={36}
               />
-              <span className="text-[15px] font-bold tracking-tight">
-                Calistify
-              </span>
             </a>
             <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
               A calisthenics training app for reps, holds, personal records and

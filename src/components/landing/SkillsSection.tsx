@@ -51,7 +51,7 @@ export function SkillsSection() {
 
         <div className="mt-10 grid gap-6 lg:grid-cols-[240px_1fr]">
           <Reveal>
-            <div className="flex gap-2 overflow-x-auto pb-2 lg:flex-col lg:overflow-visible lg:pb-0">
+            <div className="grid grid-cols-2 gap-2 lg:flex lg:flex-col lg:gap-2 [&>*:last-child]:col-span-2">
               {TRACKS.map((t) => {
                 const isActive = t.id === active;
                 return (
@@ -59,7 +59,7 @@ export function SkillsSection() {
                     key={t.id}
                     type="button"
                     onClick={() => setActive(t.id)}
-                    className={`w-full shrink-0 rounded-xl border px-4 py-3 text-left transition-colors ${
+                    className={`w-full rounded-xl border px-4 py-3 text-left transition-colors ${
                       isActive
                         ? "border-primary/50 bg-card"
                         : "border-border/70 bg-transparent hover:bg-card/60"
@@ -68,7 +68,7 @@ export function SkillsSection() {
                     <span className="block text-sm font-bold tracking-tight">
                       {t.name}
                     </span>
-                    <span className="mt-0.5 block text-xs text-muted-foreground">
+                    <span className="mt-0.5 hidden text-xs text-muted-foreground lg:block">
                       {t.description}
                     </span>
                   </button>
@@ -98,35 +98,40 @@ export function SkillsSection() {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -8 }}
                   transition={{ duration: 0.3 }}
-                  className="mt-6 grid gap-3 sm:grid-cols-5"
+                  className="mt-6 grid gap-2.5 sm:grid-cols-5 sm:gap-3"
                 >
                   {track.skills.map((skill, i) => {
                     const status = states[i] ?? "locked";
                     return (
                       <li
                         key={skill.id}
-                        className={`relative flex flex-col rounded-xl border p-4 ${
+                        className={`relative flex items-center gap-3 rounded-xl border p-3.5 sm:flex-col sm:items-stretch sm:gap-0 sm:p-4 ${
                           status === "locked"
                             ? "border-border/60 bg-background/40"
                             : "border-border/80 bg-background"
                         }`}
                       >
-                        <div className="flex items-center justify-between gap-2">
-                          <span className="text-[11px] font-bold tabular-nums text-muted-foreground">
+                        <div className="flex shrink-0 items-center gap-2 sm:items-center sm:justify-between">
+                          <span className="hidden text-[11px] font-bold tabular-nums text-muted-foreground sm:block">
                             T{skill.tier}
                           </span>
                           <NodeState status={status} />
                         </div>
-                        <p
-                          className={`mt-3 text-sm font-bold leading-tight tracking-tight ${
-                            status === "locked" ? "text-muted-foreground" : ""
-                          }`}
-                        >
-                          {skill.name}
-                        </p>
-                        <p className="mt-1.5 text-xs leading-5 text-muted-foreground">
-                          {skill.cue}
-                        </p>
+                        <div className="min-w-0 sm:mt-3">
+                          <p
+                            className={`flex items-center gap-2 text-sm font-bold leading-tight tracking-tight ${
+                              status === "locked" ? "text-muted-foreground" : ""
+                            }`}
+                          >
+                            <span className="text-[11px] font-bold tabular-nums text-muted-foreground sm:hidden">
+                              T{skill.tier}
+                            </span>
+                            {skill.name}
+                          </p>
+                          <p className="mt-1 text-xs leading-5 text-muted-foreground sm:mt-1.5">
+                            {skill.cue}
+                          </p>
+                        </div>
                       </li>
                     );
                   })}
