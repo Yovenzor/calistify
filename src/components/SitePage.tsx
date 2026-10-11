@@ -27,8 +27,8 @@ export function SitePage({
             <img
               src="/assets/logo-transparent.png"
               alt="Calistify"
-              className="h-10 w-10 object-contain"
-              width={40}
+              className="h-9 w-auto sm:h-10"
+              width={86}
               height={40}
             />
           </a>

@@ -41,9 +41,9 @@ export function Footer() {
             <img
               src="/assets/logo-transparent.png"
               alt="Calistify"
-              className="mx-auto size-16 object-contain"
-              width={64}
-              height={64}
+              className="mx-auto h-12 w-auto sm:h-14"
+              width={120}
+              height={56}
             />
             <h2 className="mx-auto mt-6 max-w-2xl text-3xl font-bold tracking-tight sm:text-4xl">
               Your first PR is one session away.
@@ -77,9 +77,9 @@ export function Footer() {
               <img
                 src="/assets/logo-transparent.png"
                 alt="Calistify"
-                className="size-10 object-contain"
-                width={40}
-                height={40}
+                className="h-9 w-auto"
+                width={77}
+                height={36}
               />
             </a>
             <p className="mt-4 max-w-xs text-sm leading-6 text-muted-foreground">
