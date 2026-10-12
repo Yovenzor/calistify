@@ -3,22 +3,20 @@ import React, { StrictMode, useEffect, lazy, Suspense } from "react";
 import { createRoot } from "react-dom/client";
 import { BrowserRouter, Route, Routes, useLocation } from "react-router";
 import { LanguageProvider } from "./i18n";
+import Landing from "./pages/Landing.tsx";
 import "./index.css";
 
-// Lazy load route components for better code splitting
-const Landing = lazy(() => import("./pages/Landing.tsx"));
+// Lazy load secondary route components for better code splitting.
+// Landing is eager: it is the entry route, and lazily loading it made the
+// Suspense fallback flash on every fresh visit.
 const Guide = lazy(() => import("./pages/Guide.tsx"));
 const Terms = lazy(() => import("./pages/Terms.tsx"));
 const Privacy = lazy(() => import("./pages/Privacy.tsx"));
 const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 
-// Simple loading fallback for route transitions
+/** Silent fallback for lazy route transitions — background only, no text. */
 function RouteLoading() {
-  return (
-    <div className="min-h-screen flex items-center justify-center">
-      <div className="animate-pulse text-muted-foreground">Loading...</div>
-    </div>
-  );
+  return <div className="bg-background min-h-screen" />;
 }
 
 /** Silent error boundary — if VlyToolbar crashes it renders nothing instead of
