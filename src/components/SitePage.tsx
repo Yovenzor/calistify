@@ -1,23 +1,59 @@
-import type { ReactNode } from "react";
+import {
+  Children,
+  isValidElement,
+  type ReactElement,
+  type ReactNode,
+} from "react";
 import { ArrowLeft } from "lucide-react";
+import { motion } from "framer-motion";
 import { useLanguage } from "@/i18n";
 
-/** Minimal chrome for the static site pages: logo, back link, footer. */
+const EASE = [0.22, 1, 0.36, 1] as const;
+
+/** URL-safe id shared by a section and its table-of-contents chip. */
+function sectionId(heading: string): string {
+  return heading
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/^-+|-+$/g, "");
+}
+
+/**
+ * Pull DocSection headings straight out of the children so the table of
+ * contents can never drift from the sections it links to.
+ */
+function collectSections(children: ReactNode): { id: string; heading: string }[] {
+  return Children.toArray(children)
+    .filter(
+      (child): child is ReactElement<{ heading: string }> =>
+        isValidElement<{ heading: string }>(child) &&
+        typeof child.props.heading === "string",
+    )
+    .map((child) => ({
+      id: sectionId(child.props.heading),
+      heading: child.props.heading,
+    }));
+}
+
+/** Minimal chrome for the static site pages: art banner, TOC, logo, footer. */
 export function SitePage({
   eyebrow,
   title,
   intro,
   updated,
+  art,
   children,
 }: {
   eyebrow: string;
   title: string;
   intro?: string;
   updated?: string;
+  art?: ReactNode;
   children: ReactNode;
 }) {
   const { dict } = useLanguage();
   const year = new Date().getFullYear();
+  const sections = collectSections(children);
 
   return (
     <div className="min-h-screen bg-background">
@@ -47,6 +83,17 @@ export function SitePage({
       </header>
 
       <main className="mx-auto w-full max-w-3xl px-5 py-14 sm:px-8 sm:py-20">
+        {art ? (
+          <motion.div
+            initial={{ opacity: 0, y: 14 }}
+            animate={{ opacity: 1, y: 0 }}
+            transition={{ duration: 0.6, ease: EASE }}
+            className="border-border/70 bg-card/50 relative mb-10 h-40 w-full overflow-hidden rounded-2xl border sm:h-48"
+          >
+            {art}
+          </motion.div>
+        ) : null}
+
         <p className="text-xs font-semibold uppercase tracking-[0.18em] text-primary">
           {eyebrow}
         </p>
@@ -62,6 +109,25 @@ export function SitePage({
           <p className="mt-3 text-xs text-muted-foreground">
             {dict.site.lastUpdated}: {updated}
           </p>
+        ) : null}
+
+        {sections.length > 1 ? (
+          <nav
+            aria-label="On this page"
+            className="border-border/70 mt-8 border-t pt-6"
+          >
+            <div className="flex flex-wrap gap-2">
+              {sections.map((section, i) => (
+                <a
+                  key={section.id}
+                  href={`#${section.id}`}
+                  className="border-border/70 bg-card text-muted-foreground hover:border-primary/50 hover:text-foreground rounded-lg border px-3 py-1.5 text-xs font-medium transition-colors"
+                >
+                  {i + 1}. {section.heading}
+                </a>
+              ))}
+            </div>
+          </nav>
         ) : null}
 
         <div className="mt-10 space-y-9">{children}</div>
@@ -89,7 +155,8 @@ export function SitePage({
   );
 }
 
-/** A heading + prose block inside a SitePage. */
+/** A heading + prose block inside a SitePage. The heading drives its own
+ *  anchor id, which the table-of-contents chips link to. */
 export function DocSection({
   heading,
   children,
@@ -98,7 +165,7 @@ export function DocSection({
   children: ReactNode;
 }) {
   return (
-    <section>
+    <section id={sectionId(heading)} aria-label={heading}>
       <h2 className="text-lg font-bold tracking-tight sm:text-xl">{heading}</h2>
       <div className="mt-3 space-y-3 text-sm leading-6 text-muted-foreground">
         {children}

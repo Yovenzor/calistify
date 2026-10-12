@@ -1,3 +1,4 @@
+import { DocArt } from "@/components/DocArt";
 import { DocSection, SitePage } from "@/components/SitePage";
 
 export default function Terms() {
@@ -7,6 +8,7 @@ export default function Terms() {
       title="Terms of service"
       intro="These terms apply when you use Calistify. By creating an account or using the app, you agree to them."
       updated="October 2026"
+      art={<DocArt variant="terms" />}
     >
       <DocSection heading="What Calistify is">
         <p>

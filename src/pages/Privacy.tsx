@@ -1,3 +1,4 @@
+import { DocArt } from "@/components/DocArt";
 import { DocSection, SitePage } from "@/components/SitePage";
 
 export default function Privacy() {
@@ -7,6 +8,7 @@ export default function Privacy() {
       title="Privacy policy"
       intro="Calistify is a log, not a business model built on your data. This policy explains what is collected, why, and what you can do about it."
       updated="October 2026"
+      art={<DocArt variant="privacy" />}
     >
       <DocSection heading="What we collect">
         <p>

@@ -1,3 +1,4 @@
+import { DocArt } from "@/components/DocArt";
 import { DocSection, SitePage } from "@/components/SitePage";
 
 export default function Guide() {
@@ -7,6 +8,7 @@ export default function Guide() {
       title="How to use Calistify"
       intro="Calistify is a calisthenics training log. You record what you did; it keeps score — personal records, streaks, volume and the skill tree. Here's the whole workflow in five minutes."
       updated="October 2026"
+      art={<DocArt variant="guide" />}
     >
       <DocSection heading="Your first session">
         <p>

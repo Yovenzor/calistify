@@ -36,7 +36,7 @@ export function Footer() {
               <Flame className="size-3.5" />
               {f.badge}
             </span>
-            <h2 className="text-3xl font-bold tracking-tight sm:text-4xl">
+            <h2 className="mt-4 text-3xl font-bold tracking-tight sm:text-4xl">
               {f.title}
             </h2>
             <p className="text-muted-foreground mx-auto mt-4 max-w-xl text-sm leading-6 sm:text-base">
