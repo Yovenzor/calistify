@@ -6,12 +6,38 @@
   <link rel="icon" type="image/png" href="/assets/logo.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <meta name="theme-color" content="#111318" />
-  <meta
-    name="description"
+  <meta name="theme-color" content="#111318" />  <meta name="description"
     content="Calistify — the calisthenics training log. Track sessions, automatic PRs and 24 skill standards, from first pull-up to front lever."
   />
   <title>Calistify — Calisthenics Training Log</title>
+
+  <!-- Social preview (Open Graph + Twitter).
+       NOTE: og:image / twitter:image are root-relative. Some crawlers (Facebook,
+       Twitter) require a fully-qualified URL — once the production domain is
+       known, prefix them with it, e.g. https://calistify.com/assets/preview.png -->
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="Calistify" />
+  <meta property="og:title" content="Calistify — Calisthenics Training Log" />
+  <meta property="og:description"
+    content="Calistify — the calisthenics training log. Track sessions, automatic PRs and 24 skill standards, from first pull-up to front lever."
+  />
+  <meta property="og:image" content="/assets/preview.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt"
+    content="Calistify logo on a dark grid background with the tagline accent line"
+  />
+  <meta property="og:locale" content="en_US" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Calistify — Calisthenics Training Log" />
+  <meta name="twitter:description"
+    content="Calistify — the calisthenics training log. Track sessions, automatic PRs and 24 skill standards, from first pull-up to front lever."
+  />
+  <meta name="twitter:image" content="/assets/preview.png" />
+  <meta name="twitter:image:alt"
+    content="Calistify logo on a dark grid background with the tagline accent line"
+  />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <!-- Fonts load asynchronously: a render-blocking request here stalls first
