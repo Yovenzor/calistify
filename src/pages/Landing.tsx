@@ -4,6 +4,7 @@ import { Faq } from "@/components/landing/Faq";
 import { Features } from "@/components/landing/Features";
 import { Footer } from "@/components/landing/Footer";
 import { Hero } from "@/components/landing/Hero";
+import { Intro } from "@/components/landing/Intro";
 import { Manifesto } from "@/components/landing/Manifesto";
 import { Marquee } from "@/components/landing/Marquee";
 import { Navbar } from "@/components/landing/Navbar";
@@ -19,6 +20,7 @@ export default function Landing() {
       transition={{ duration: 0.4 }}
       className="min-h-screen bg-background"
     >
+      <Intro />
       <Navbar />
       <main>
         <Hero />

@@ -1,6 +1,6 @@
 import { useEffect, useState } from "react";
 import { ArrowUpRight, Check, Languages, Menu, Moon, Sun, X } from "lucide-react";
-import { AnimatePresence, motion } from "framer-motion";
+import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -11,9 +11,12 @@ import {
 import { useTheme } from "@/hooks/use-theme";
 import { LANGUAGES, useLanguage, type LangCode } from "@/i18n";
 
+const EASE = [0.22, 1, 0.36, 1] as const;
+
 export function Navbar() {
   const { theme, setTheme } = useTheme();
   const { lang, setLang, dict } = useLanguage();
+  const reduceMotion = useReducedMotion();
   const [open, setOpen] = useState(false);
   const [showLangs, setShowLangs] = useState(false);
 
@@ -53,7 +56,12 @@ export function Navbar() {
   return (
     <header className="fixed inset-x-0 top-3 z-50 px-3 sm:px-5">
       <div className="mx-auto max-w-6xl">
-        <div className="border-border/70 bg-background/80 relative z-20 flex h-14 items-center justify-between gap-4 rounded-2xl border px-3.5 backdrop-blur-xl sm:h-16 sm:px-5">
+        <motion.div
+          initial={reduceMotion ? false : { opacity: 0, y: -24 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ delay: 0.72, duration: 0.55, ease: EASE }}
+          className="border-border/70 bg-background/80 relative z-20 flex h-14 items-center justify-between gap-4 rounded-2xl border px-3.5 backdrop-blur-xl sm:h-16 sm:px-5"
+        >
           <a
             href="/"
             aria-label="Calistify home"
@@ -139,7 +147,7 @@ export function Navbar() {
               {open ? <X /> : <Menu />}
             </Button>
           </div>
-        </div>
+        </motion.div>
 
         <AnimatePresence>
           {open && (
