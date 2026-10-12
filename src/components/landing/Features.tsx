@@ -25,7 +25,7 @@ export function Features() {
   const { dict } = useLanguage();
 
   return (
-    <section id="features" className="scroll-mt-24 border-t border-border/70 py-20 sm:py-24">
+    <section id="features" className="scroll-mt-24 py-20 sm:py-24">
       <div className="mx-auto w-full max-w-6xl px-5 sm:px-8">
         <SectionHeading
           eyebrow={dict.features.eyebrow}

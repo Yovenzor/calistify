@@ -20,7 +20,7 @@ export function Marquee() {
   ];
 
   return (
-    <div className="my-4 w-[107%] -translate-x-[3.3%] rotate-[1.1deg] border-y border-border/70 bg-muted/30 py-4">
+    <div className="my-4 w-[107%] -translate-x-[3.3%] rotate-[1.1deg] border-t border-border/70 bg-muted/30 py-4">
       <div className="marquee-mask overflow-hidden">
         <div className="marquee-track flex w-max">
           <Row items={items} />
