@@ -1,7 +1,16 @@
 import { DocArt } from "@/components/DocArt";
 import { DocSection, SitePage } from "@/components/SitePage";
+import { useSeo } from "@/components/Seo";
+import { useLanguage } from "@/i18n";
 
 export default function Terms() {
+  const { dict } = useLanguage();
+  useSeo({
+    title: dict.seo.terms.title,
+    description: dict.seo.terms.description,
+    path: "/terms",
+  });
+
   return (
     <SitePage
       eyebrow="Legal"

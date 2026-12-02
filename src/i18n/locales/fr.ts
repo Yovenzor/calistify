@@ -11,6 +11,7 @@ export const fr: Dict = {
     lightMode: "Mode clair",
     darkMode: "Mode sombre",
     language: "Langue",
+    back: "Retour",
     openMenu: "Ouvrir le menu",
     closeMenu: "Fermer le menu",
   },
@@ -286,7 +287,74 @@ export const fr: Dict = {
     getTheApp: "Obtenir l'app",
     terms: "Conditions d'utilisation",
     privacy: "Politique de confidentialité",
-    copyright: (year: number) => `© ${year} Calistify. Entraînez-vous dur, notez honnêtement.`,
+    rights: "Tous droits réservés.",
+    copyright: (year: number) => `© ${year} Calistify.`,
+  },
+  seo: {
+    home: {
+      title: "Calistify — Carnet d'entraînement de calisthénie",
+      description:
+        "Calistify est le carnet d'entraînement de calisthénie : notez une séance en moins d'une minute, laissez vos records se mettre à jour et progressez dans un arbre de 24 compétences.",
+    },
+    guide: {
+      title: "Centre d'aide Calistify — guide d'utilisation",
+      description:
+        "Comment noter vos séances, lire les records personnels automatiques, utiliser l'arbre de compétences et résoudre les problèmes courants de Calistify.",
+    },
+    terms: {
+      title: "Conditions d'utilisation — Calistify",
+      description:
+        "Les conditions qui s'appliquent à l'utilisation de Calistify : ce qu'est l'application, les comptes, la santé et la sécurité, l'usage acceptable.",
+    },
+    privacy: {
+      title: "Politique de confidentialité — Calistify",
+      description:
+        "Ce que Calistify collecte, comment vos données d'entraînement sont utilisées, qui les traite et comment les exporter ou les supprimer.",
+    },
+  },
+  help: {
+    label: "Centre d'aide",
+    title: "Comment pouvons-nous vous aider ?",
+    subtitle:
+      "Des réponses courtes et concrètes sur les séances, les records personnels, l'arbre de compétences et vos données.",
+    search: "Rechercher dans le guide",
+    searchEmpty: "Aucun article ne correspond à cette recherche.",
+    topics: "Parcourir par thème",
+    allArticles: "Tous les articles",
+    articles: (n: number) => `${n} articles`,
+    minutes: (n: number) => `${n} min de lecture`,
+    onThisPage: "Sur cette page",
+    helpful: "Cette page vous a-t-elle aidé ?",
+    yes: "Oui",
+    no: "Non",
+    thanks: "Merci, c'est noté.",
+    related: "Articles liés",
+    previous: "Précédent",
+    next: "Suivant",
+    openTopics: "Parcourir les thèmes",
+    menu: "Sujets",
+    closeTopics: "Masquer les thèmes",
+    feedback: {
+      yesTitle: "Parfait ! Qu'est-ce qui a le mieux marché ?",
+      noTitle: "Désolé — qu'est-ce qui a bloqué ?",
+      yesOptions: [
+        "Le guide a répondu à mes attentes",
+        "Il était facile de trouver l'information",
+        "Il était facile de comprendre le produit et ses fonctions",
+        "La documentation est à jour",
+      ],
+      noOptions: [
+        "La réponse n'était pas là",
+        "C'était difficile à trouver",
+        "Les étapes n'ont pas fonctionné",
+        "Il manquait quelque chose ou c'était obsolète",
+      ],
+      comment: "(Facultatif) Peux-tu nous en dire plus sur ton expérience ?",
+      cancel: "Annuler",
+      submit: "Envoyer",
+      thanksTitle: "Merci pour ton retour !",
+      thanksBody: "Il nous aide à garder le guide utile.",
+    },
   },
   site: {
     backToSite: "Retour au site",

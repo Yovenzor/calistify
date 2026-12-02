@@ -1,7 +1,16 @@
 import { DocArt } from "@/components/DocArt";
 import { DocSection, SitePage } from "@/components/SitePage";
+import { useSeo } from "@/components/Seo";
+import { useLanguage } from "@/i18n";
 
 export default function Privacy() {
+  const { dict } = useLanguage();
+  useSeo({
+    title: dict.seo.privacy.title,
+    description: dict.seo.privacy.description,
+    path: "/privacy",
+  });
+
   return (
     <SitePage
       eyebrow="Legal"

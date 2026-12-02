@@ -3,6 +3,20 @@
 
 <head>
   <meta charset="UTF-8" />
+  <script>
+    // Apply the URL's language to <html> before first paint, so RTL pages do
+    // not flip and crawlers that skip JS still see the right lang attribute.
+    (function () {
+      try {
+        var codes = ["en", "es", "hi", "fr", "zh", "it", "ar"];
+        var seg = (location.pathname.split("/").filter(Boolean)[0] || "");
+        if (codes.indexOf(seg) !== -1) {
+          document.documentElement.lang = seg;
+          if (seg === "ar") document.documentElement.dir = "rtl";
+        }
+      } catch (e) {}
+    })();
+  </script>
   <link rel="icon" type="image/png" href="/assets/logo.png" />
   <link rel="manifest" href="/manifest.webmanifest" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
@@ -12,15 +26,27 @@
   <title>Calistify — Calisthenics Training Log</title>
 
   <!-- Social preview (Open Graph + Twitter) -->
-  <link rel="canonical" href="https://calistify.freebuff.app/" />
+  <meta name="robots" content="index,follow" />
+  <link rel="canonical" href="https://calistify.freebuff.page/en" />
+
+  <!-- Every translation is a separate, indexable URL. These static alternates
+       cover the English home page; the app rewrites them per route and locale. -->
+  <link rel="alternate" hreflang="en" href="https://calistify.freebuff.page/en" data-hreflang="true" />
+  <link rel="alternate" hreflang="es" href="https://calistify.freebuff.page/es" data-hreflang="true" />
+  <link rel="alternate" hreflang="hi" href="https://calistify.freebuff.page/hi" data-hreflang="true" />
+  <link rel="alternate" hreflang="fr" href="https://calistify.freebuff.page/fr" data-hreflang="true" />
+  <link rel="alternate" hreflang="zh" href="https://calistify.freebuff.page/zh" data-hreflang="true" />
+  <link rel="alternate" hreflang="it" href="https://calistify.freebuff.page/it" data-hreflang="true" />
+  <link rel="alternate" hreflang="ar" href="https://calistify.freebuff.page/ar" data-hreflang="true" />
+  <link rel="alternate" hreflang="x-default" href="https://calistify.freebuff.page/en" data-hreflang="true" />
   <meta property="og:type" content="website" />
-  <meta property="og:url" content="https://calistify.freebuff.app/" />
+  <meta property="og:url" content="https://calistify.freebuff.page/en" />
   <meta property="og:site_name" content="Calistify" />
   <meta property="og:title" content="Calistify — Calisthenics Training Log" />
   <meta property="og:description"
     content="Calistify — the calisthenics training log. Track sessions, automatic PRs and 24 skill standards, from first pull-up to front lever."
   />
-  <meta property="og:image" content="https://calistify.freebuff.app/assets/preview.png" />
+  <meta property="og:image" content="https://calistify.freebuff.page/assets/preview.png" />
   <meta property="og:image:width" content="1512" />
   <meta property="og:image:height" content="677" />
   <meta property="og:image:alt"
@@ -29,12 +55,12 @@
   <meta property="og:locale" content="en_US" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:url" content="https://calistify.freebuff.app/" />
+  <meta name="twitter:url" content="https://calistify.freebuff.page/en" />
   <meta name="twitter:title" content="Calistify — Calisthenics Training Log" />
   <meta name="twitter:description"
     content="Calistify — the calisthenics training log. Track sessions, automatic PRs and 24 skill standards, from first pull-up to front lever."
   />
-  <meta name="twitter:image" content="https://calistify.freebuff.app/assets/preview.png" />
+  <meta name="twitter:image" content="https://calistify.freebuff.page/assets/preview.png" />
   <meta name="twitter:image:alt"
     content="Calistify — the calisthenics training log"
   />

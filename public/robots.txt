@@ -1,0 +1,5 @@
+User-agent: *
+Allow: /
+Disallow: /auth
+
+Sitemap: https://calistify.freebuff.page/sitemap.xml

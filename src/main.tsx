@@ -1,8 +1,21 @@
 import { VlyToolbar } from "../vly-toolbar-readonly.tsx";
-import React, { StrictMode, useEffect, lazy, Suspense } from "react";
+import React, { StrictMode, useEffect, lazy, Suspense, type ReactNode } from "react";
 import { createRoot } from "react-dom/client";
-import { BrowserRouter, Route, Routes, useLocation } from "react-router";
-import { LanguageProvider } from "./i18n";
+import {
+  BrowserRouter,
+  Route,
+  Routes,
+  useLocation,
+  useNavigate,
+  useParams,
+} from "react-router";
+import {
+  LanguageProvider,
+  isLangCode,
+  localePath,
+  preferredLang,
+  splitLocale,
+} from "./i18n";
 import Landing from "./pages/Landing.tsx";
 import "./index.css";
 
@@ -17,6 +30,37 @@ const NotFound = lazy(() => import("./pages/NotFound.tsx"));
 /** Silent fallback for lazy route transitions — background only, no text. */
 function RouteLoading() {
   return <div className="bg-background min-h-screen" />;
+}
+
+/**
+ * Guards the `/:lang` routes: the first segment must be a language we ship,
+ * otherwise the URL is a genuine 404 rather than silently English content.
+ */
+function LocaleGuard({ children }: { children: ReactNode }) {
+  const { lang } = useParams();
+  if (!isLangCode(lang)) return <NotFound />;
+  return <>{children}</>;
+}
+
+/**
+ * Unprefixed URLs (the bare domain, and old links such as `/guide`) continue to
+ * the visitor's language: `/` → `/en`, `/es` for a Spanish reader. English is
+ * prefixed too, so every language — English included — has exactly one
+ * indexable address instead of sharing the root.
+ */
+function LocaleRedirect() {
+  const location = useLocation();
+  const navigate = useNavigate();
+
+  useEffect(() => {
+    const { path } = splitLocale(location.pathname);
+    navigate(
+      `${localePath(preferredLang(), path)}${location.search}${location.hash}`,
+      { replace: true },
+    );
+  }, [location.hash, location.pathname, location.search, navigate]);
+
+  return <RouteLoading />;
 }
 
 /** Silent error boundary — if VlyToolbar crashes it renders nothing instead of
@@ -104,20 +148,67 @@ createRoot(document.getElementById("root")!).render(
       <ToolbarErrorBoundary>
         <VlyToolbar />
       </ToolbarErrorBoundary>
-      <LanguageProvider>
-        <BrowserRouter>
+      <BrowserRouter>
+        {/* The language lives in the URL, so the provider has to sit inside
+            the router: `/es`, `/es/guide` and `/fr/guide/start-here` are all
+            separately addressable and indexable pages. */}
+        <LanguageProvider>
           <RouteSyncer />
           <Suspense fallback={<RouteLoading />}>
             <Routes>
-              <Route path="/" element={<Landing />} />
-              <Route path="/guide" element={<Guide />} />
-              <Route path="/terms" element={<Terms />} />
-              <Route path="/privacy" element={<Privacy />} />
+              {/* Every language has a prefix; bare paths redirect into one. */}
+              <Route path="/" element={<LocaleRedirect />} />
+              <Route path="/guide" element={<LocaleRedirect />} />
+              <Route path="/guide/:slug" element={<LocaleRedirect />} />
+              <Route path="/terms" element={<LocaleRedirect />} />
+              <Route path="/privacy" element={<LocaleRedirect />} />
+
+              <Route
+                path="/:lang"
+                element={
+                  <LocaleGuard>
+                    <Landing />
+                  </LocaleGuard>
+                }
+              />
+              <Route
+                path="/:lang/guide"
+                element={
+                  <LocaleGuard>
+                    <Guide />
+                  </LocaleGuard>
+                }
+              />
+              <Route
+                path="/:lang/guide/:slug"
+                element={
+                  <LocaleGuard>
+                    <Guide />
+                  </LocaleGuard>
+                }
+              />
+              <Route
+                path="/:lang/terms"
+                element={
+                  <LocaleGuard>
+                    <Terms />
+                  </LocaleGuard>
+                }
+              />
+              <Route
+                path="/:lang/privacy"
+                element={
+                  <LocaleGuard>
+                    <Privacy />
+                  </LocaleGuard>
+                }
+              />
+
               <Route path="*" element={<NotFound />} />
             </Routes>
           </Suspense>
-        </BrowserRouter>
-      </LanguageProvider>
+        </LanguageProvider>
+      </BrowserRouter>
     </RootErrorBoundary>
   </StrictMode>,
 );

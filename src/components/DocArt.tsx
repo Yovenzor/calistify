@@ -6,7 +6,7 @@
 
 export type DocArtVariant = "privacy" | "terms" | "guide";
 
-/** Shared backdrop: perspective grid + drifting signal line. */
+/** Shared backdrop: drifting signal line. */
 function Backdrop({ id }: { id: string }) {
   return (
     <svg
@@ -16,21 +16,12 @@ function Backdrop({ id }: { id: string }) {
       aria-hidden="true"
     >
       <defs>
-        <pattern id={`${id}-grid`} width="40" height="40" patternUnits="userSpaceOnUse">
-          <path
-            d="M40 0H0v40"
-            fill="none"
-            stroke="var(--border)"
-            strokeWidth="1"
-          />
-        </pattern>
         <linearGradient id={`${id}-fade`} x1="0" y1="0" x2="1" y2="0">
           <stop offset="0%" stopColor="var(--primary)" stopOpacity="0" />
           <stop offset="50%" stopColor="var(--primary)" stopOpacity="0.9" />
           <stop offset="100%" stopColor="var(--primary)" stopOpacity="0" />
         </linearGradient>
       </defs>
-      <rect width="720" height="200" fill={`url(#${id}-grid)`} opacity="0.5" />
       <path
         d="M0 150 C 90 150 110 120 180 120 S 290 150 360 150 470 96 540 96 650 132 720 132"
         fill="none"

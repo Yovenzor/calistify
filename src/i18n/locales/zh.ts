@@ -11,6 +11,7 @@ export const zh: Dict = {
     lightMode: "浅色模式",
     darkMode: "深色模式",
     language: "语言",
+    back: "返回",
     openMenu: "打开菜单",
     closeMenu: "关闭菜单",
   },
@@ -286,7 +287,73 @@ export const zh: Dict = {
     getTheApp: "获取应用",
     terms: "服务条款",
     privacy: "隐私政策",
-    copyright: (year: number) => `© ${year} Calistify。刻苦训练，诚实记录。`,
+    rights: "保留所有权利。",
+    copyright: (year: number) => `© ${year} Calistify。`,
+  },
+  seo: {
+    home: {
+      title: "Calistify — 自重训练记录",
+      description:
+        "Calistify 是自重训练记录应用：不到一分钟记下一次训练，个人纪录自动更新，并沿 24 项技能树逐步进阶。",
+    },
+    guide: {
+      title: "Calistify 帮助中心 — 使用指南",
+      description:
+        "如何记录训练、读懂自动个人纪录、使用技能树，以及解决 Calistify 的常见问题。",
+    },
+    terms: {
+      title: "服务条款 — Calistify",
+      description:
+        "使用 Calistify 时适用的条款：应用是什么、账户、健康与安全、可接受的使用方式以及变更。",
+    },
+    privacy: {
+      title: "隐私政策 — Calistify",
+      description:
+        "Calistify 收集什么、训练数据如何使用、由谁处理，以及如何导出或删除你的数据。",
+    },
+  },
+  help: {
+    label: "帮助中心",
+    title: "我们能帮你什么？",
+    subtitle: "关于记录训练、个人纪录、技能树和你的数据的简短实用解答。",
+    search: "搜索指南",
+    searchEmpty: "没有文章符合该搜索。",
+    topics: "按主题浏览",
+    allArticles: "全部文章",
+    articles: (n: number) => `${n} 篇文章`,
+    minutes: (n: number) => `阅读约 ${n} 分钟`,
+    onThisPage: "本页内容",
+    helpful: "这个页面有帮助吗？",
+    yes: "有帮助",
+    no: "没有",
+    thanks: "谢谢，已记录。",
+    related: "相关文章",
+    previous: "上一篇",
+    next: "下一篇",
+    openTopics: "浏览主题",
+    menu: "主题",
+    closeTopics: "收起主题",
+    feedback: {
+      yesTitle: "太好了！哪里对你最有用？",
+      noTitle: "抱歉——哪里卡住了？",
+      yesOptions: [
+        "指南符合我的预期",
+        "很容易找到需要的信息",
+        "很容易理解产品和功能",
+        "文档是最新的",
+      ],
+      noOptions: [
+        "这里没有我要的答案",
+        "很难找",
+        "步骤不管用",
+        "缺少内容或已过时",
+      ],
+      comment: "（可选）愿意多说一点你的体验吗？",
+      cancel: "取消",
+      submit: "提交反馈",
+      thanksTitle: "感谢你的反馈！",
+      thanksBody: "它帮助我们把指南做得更有用。",
+    },
   },
   site: {
     backToSite: "返回站点",

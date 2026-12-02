@@ -1,5 +1,6 @@
 import { motion, useReducedMotion } from "framer-motion";
 import { useState } from "react";
+import { BrandLogo } from "@/components/BrandLogo";
 
 /**
  * Page entrance: the Calistify logo resolves into place while a thin
@@ -23,16 +24,13 @@ export function Intro() {
       transition={{ delay: 0.6, duration: 0.6, ease: [0.65, 0, 0.35, 1] }}
       onAnimationComplete={() => setGone(true)}
     >
-      <motion.img
-        src="/assets/logo-transparent.png?v=2"
-        alt=""
-        width={94}
-        height={44}
-        className="h-12 w-auto sm:h-14"
+      <motion.div
         initial={{ opacity: 0, scale: 0.94, y: 6 }}
         animate={{ opacity: 1, scale: 1, y: 0 }}
         transition={{ duration: 0.45, ease: "backOut" }}
-      />
+      >
+        <BrandLogo className="h-12 w-auto sm:h-14" />
+      </motion.div>
       <motion.div
         className="bg-primary h-0.5 w-24 rounded-full origin-left sm:w-28"
         initial={{ scaleX: 0 }}

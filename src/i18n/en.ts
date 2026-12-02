@@ -10,6 +10,7 @@ export const en = {
     lightMode: "Light mode",
     darkMode: "Dark mode",
     language: "Language",
+    back: "Back",
     openMenu: "Open menu",
     closeMenu: "Close menu",
   },
@@ -285,7 +286,74 @@ export const en = {
     getTheApp: "Get the app",
     terms: "Terms of service",
     privacy: "Privacy policy",
-    copyright: (year: number) => `© ${year} Calistify. Train hard, log honestly.`,
+    rights: "All rights reserved.",
+    copyright: (year: number) => `© ${year} Calistify.`,
+  },
+  seo: {
+    home: {
+      title: "Calistify — Calisthenics Training Log",
+      description:
+        "Calistify is the calisthenics training log: record a session in under a minute, let personal records update themselves and work through a 24-skill tree.",
+    },
+    guide: {
+      title: "Calistify help center — user guide",
+      description:
+        "How to log sessions, read automatic personal records, use the skill tree and fix the common problems in Calistify.",
+    },
+    terms: {
+      title: "Terms of service — Calistify",
+      description:
+        "The terms that apply when you use Calistify: what the app is, accounts, health and safety, acceptable use and changes.",
+    },
+    privacy: {
+      title: "Privacy policy — Calistify",
+      description:
+        "What Calistify collects, how your training data is used, who processes it, and how to export or delete it.",
+    },
+  },
+  help: {
+    label: "Help center",
+    title: "How can we help?",
+    subtitle:
+      "Short, practical answers about logging sessions, personal records, the skill tree and your data.",
+    search: "Search the guide",
+    searchEmpty: "No articles match that search.",
+    topics: "Browse by topic",
+    allArticles: "All articles",
+    articles: (n: number) => `${n} articles`,
+    minutes: (n: number) => `${n} min read`,
+    onThisPage: "On this page",
+    helpful: "Was this page helpful?",
+    yes: "Yes",
+    no: "No",
+    thanks: "Thanks — noted.",
+    related: "Related articles",
+    previous: "Previous",
+    next: "Next",
+    openTopics: "Browse topics",
+    menu: "Topics",
+    closeTopics: "Hide topics",
+    feedback: {
+      yesTitle: "Great! What worked best for you?",
+      noTitle: "Sorry about that — what got in the way?",
+      yesOptions: [
+        "The guide worked as expected",
+        "It was easy to find the information I needed",
+        "It was easy to understand the product and features",
+        "The documentation is up to date",
+      ],
+      noOptions: [
+        "The answer wasn't here",
+        "It was hard to find",
+        "The steps didn't work",
+        "Something was missing or out of date",
+      ],
+      comment: "(Optional) Could you share more about your experience?",
+      cancel: "Cancel",
+      submit: "Submit feedback",
+      thanksTitle: "Thanks for your feedback!",
+      thanksBody: "It helps us keep the guide useful.",
+    },
   },
   site: {
     backToSite: "Back to site",

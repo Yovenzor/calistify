@@ -6,7 +6,8 @@ import {
 } from "react";
 import { ArrowLeft } from "lucide-react";
 import { motion } from "framer-motion";
-import { useLanguage } from "@/i18n";
+import { BrandLogo } from "@/components/BrandLogo";
+import { localePath, useLanguage } from "@/i18n";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -51,8 +52,9 @@ export function SitePage({
   art?: ReactNode;
   children: ReactNode;
 }) {
-  const { dict } = useLanguage();
+  const { dict, lang } = useLanguage();
   const year = new Date().getFullYear();
+  const home = localePath(lang, "/");
   const sections = collectSections(children);
 
   return (
@@ -60,20 +62,14 @@ export function SitePage({
       <header className="border-border/70 bg-background/80 sticky top-0 z-40 border-b backdrop-blur-xl">
         <div className="mx-auto flex h-16 max-w-6xl items-center justify-between px-5 sm:px-8">
           <a
-            href="/"
+            href={home}
             aria-label="Calistify home"
             className="flex items-center"
           >
-            <img
-              src="/assets/logo-transparent.png?v=2"
-              alt="Calistify"
-              className="h-9 w-auto sm:h-10"
-              width={86}
-              height={40}
-            />
+            <BrandLogo className="h-9 w-auto sm:h-10" />
           </a>
           <a
-            href="/"
+            href={home}
             className="text-muted-foreground hover:text-foreground inline-flex items-center gap-1.5 rounded-lg px-3 py-2 text-sm font-medium transition-colors"
           >
             <ArrowLeft className="size-4" />
@@ -137,15 +133,24 @@ export function SitePage({
         <div className="text-muted-foreground mx-auto flex max-w-3xl flex-col items-center justify-between gap-2 px-5 py-6 text-xs sm:flex-row sm:px-8">
           <p>{dict.footer.copyright(year)}</p>
           <p>
-            <a href="/guide" className="hover:text-foreground transition-colors">
+            <a
+              href={localePath(lang, "/guide")}
+              className="hover:text-foreground transition-colors"
+            >
               {dict.footer.userGuide}
             </a>
             {" · "}
-            <a href="/terms" className="hover:text-foreground transition-colors">
+            <a
+              href={localePath(lang, "/terms")}
+              className="hover:text-foreground transition-colors"
+            >
               {dict.footer.terms}
             </a>
             {" · "}
-            <a href="/privacy" className="hover:text-foreground transition-colors">
+            <a
+              href={localePath(lang, "/privacy")}
+              className="hover:text-foreground transition-colors"
+            >
               {dict.footer.privacy}
             </a>
           </p>

@@ -1,6 +1,16 @@
 import { useEffect, useState } from "react";
-import { ArrowUpRight, Check, Languages, Menu, Moon, Sun, X } from "lucide-react";
+import {
+  ArrowLeft,
+  ArrowUpRight,
+  Check,
+  Languages,
+  Menu,
+  Moon,
+  Sun,
+  X,
+} from "lucide-react";
 import { AnimatePresence, motion, useReducedMotion } from "framer-motion";
+import { BrandLogo } from "@/components/BrandLogo";
 import { Button } from "@/components/ui/button";
 import {
   DropdownMenu,
@@ -9,7 +19,7 @@ import {
   DropdownMenuTrigger,
 } from "@/components/ui/dropdown-menu";
 import { useTheme } from "@/hooks/use-theme";
-import { LANGUAGES, useLanguage, type LangCode } from "@/i18n";
+import { LANGUAGES, localePath, useLanguage, type LangCode } from "@/i18n";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
 
@@ -26,10 +36,13 @@ export function Navbar() {
   useEffect(() => {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => {
-      if (e.key === "Escape") {
-        setOpen(false);
+      if (e.key !== "Escape") return;
+      // Escape backs out one level: language panel first, then the menu.
+      if (showLangs) {
         setShowLangs(false);
+        return;
       }
+      setOpen(false);
     };
     document.documentElement.style.overflow = "hidden";
     document.body.style.overflow = "hidden";
@@ -39,7 +52,7 @@ export function Navbar() {
       document.body.style.overflow = "";
       window.removeEventListener("keydown", onKey);
     };
-  }, [open]);
+  }, [open, showLangs]);
 
   const closeMenu = () => {
     setOpen(false);
@@ -63,17 +76,11 @@ export function Navbar() {
           className="border-border/70 bg-background/80 relative z-20 flex h-14 items-center justify-between gap-4 rounded-2xl border px-3.5 backdrop-blur-xl sm:h-16 sm:px-5"
         >
           <a
-            href="/"
+            href={localePath(lang, "/")}
             aria-label="Calistify home"
             className="flex shrink-0 items-center"
           >
-            <img
-              src="/assets/logo-transparent.png?v=2"
-              alt="Calistify"
-              className="h-10 w-auto sm:h-11"
-              width={94}
-              height={44}
-            />
+            <BrandLogo className="h-10 w-auto sm:h-11" />
           </a>
 
           <nav className="hidden items-center gap-1 md:flex">
@@ -200,48 +207,11 @@ export function Navbar() {
                 </nav>
 
                 <div className="mt-auto space-y-3 pt-6">
-                  {/* Inline language list */}
-                  <AnimatePresence>
-                    {showLangs && (
-                      <motion.div
-                        initial={{ opacity: 0, height: 0 }}
-                        animate={{ opacity: 1, height: "auto" }}
-                        exit={{ opacity: 0, height: 0 }}
-                        transition={{ duration: 0.22 }}
-                        className="overflow-hidden"
-                      >
-                        <div className="border-border/70 mb-3 max-h-64 space-y-1 overflow-y-auto overscroll-contain rounded-xl border p-1.5">
-                          {LANGUAGES.map((l) => (
-                            <button
-                              key={l.code}
-                              type="button"
-                              onClick={() => pickLang(l.code)}
-                              aria-pressed={l.code === lang}
-                              className={`flex w-full items-center gap-3 rounded-lg px-3 py-2.5 text-left text-sm font-medium transition-colors ${
-                                l.code === lang
-                                  ? "bg-primary/10 text-primary"
-                                  : "hover:bg-card"
-                              }`}
-                            >
-                              <span className="text-base leading-none">
-                                {l.flag}
-                              </span>
-                              <span className="flex-1">{l.label}</span>
-                              {l.code === lang && (
-                                <Check className="size-4" />
-                              )}
-                            </button>
-                          ))}
-                        </div>
-                      </motion.div>
-                    )}
-                  </AnimatePresence>
-
                   <Button
                     variant="outline"
                     className="h-12 w-full justify-between px-5 text-[15px]"
                     aria-expanded={showLangs}
-                    onClick={() => setShowLangs((v) => !v)}
+                    onClick={() => setShowLangs(true)}
                   >
                     <span className="flex items-center gap-2.5">
                       <span className="text-base leading-none">
@@ -272,6 +242,55 @@ export function Navbar() {
                   </Button>
                 </div>
               </motion.div>
+
+              {/* Language panel — its own layer above the sheet, so the menu behind it never moves */}
+              <AnimatePresence>
+                {showLangs && (
+                  <motion.div
+                    key="languages-panel"
+                    initial={{ opacity: 0, x: 16 }}
+                    animate={{ opacity: 1, x: 0 }}
+                    exit={{ opacity: 0, x: 16 }}
+                    transition={{ duration: 0.22, ease: EASE }}
+                    className="border-border/70 bg-background fixed bottom-3 left-3 right-3 top-[4.5rem] z-40 flex flex-col overflow-y-auto overscroll-contain rounded-3xl border p-6 md:hidden sm:left-5 sm:right-5 sm:top-[5rem]"
+                  >
+                    <div className="flex items-center gap-2 pb-4">
+                      <Button
+                        variant="ghost"
+                        size="icon"
+                        aria-label={dict.nav.back}
+                        onClick={() => setShowLangs(false)}
+                      >
+                        <ArrowLeft />
+                      </Button>
+                      <p className="text-lg font-bold tracking-tight">
+                        {dict.nav.language}
+                      </p>
+                    </div>
+                    <div className="min-h-0 flex-1 space-y-1 overflow-y-auto overscroll-contain">
+                      {LANGUAGES.map((l) => (
+                        <button
+                          key={l.code}
+                          type="button"
+                          onClick={() => pickLang(l.code)}
+                          aria-pressed={l.code === lang}
+                          className={`flex w-full items-center gap-3 rounded-xl px-3 py-3 text-start text-[15px] font-medium transition-colors ${
+                            l.code === lang
+                              ? "bg-primary/10 text-primary"
+                              : "hover:bg-card"
+                          }`}
+                        >
+                          <span className="text-base leading-none">
+                            {l.flag}
+                          </span>
+                          <span className="flex-1">{l.label}</span>
+                          {l.code === lang && <Check className="size-4" />}
+                        </button>
+                      ))}
+                    </div>
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </>
           )}
         </AnimatePresence>

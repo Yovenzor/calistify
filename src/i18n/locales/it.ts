@@ -11,6 +11,7 @@ export const it: Dict = {
     lightMode: "Modalità chiara",
     darkMode: "Modalità scura",
     language: "Lingua",
+    back: "Indietro",
     openMenu: "Apri menu",
     closeMenu: "Chiudi menu",
   },
@@ -286,7 +287,74 @@ export const it: Dict = {
     getTheApp: "Scarica l'app",
     terms: "Termini di servizio",
     privacy: "Informativa sulla privacy",
-    copyright: (year: number) => `© ${year} Calistify. Allena duro, annota con onestà.`,
+    rights: "Tutti i diritti riservati.",
+    copyright: (year: number) => `© ${year} Calistify.`,
+  },
+  seo: {
+    home: {
+      title: "Calistify — Diario di allenamento calistenico",
+      description:
+        "Calistify è il diario di allenamento calistenico: registra una sessione in meno di un minuto, lascia che i record si aggiornino da soli e avanza in un albero di 24 abilità.",
+    },
+    guide: {
+      title: "Centro assistenza Calistify — guida utente",
+      description:
+        "Come registrare le sessioni, leggere i record personali automatici, usare l'albero delle abilità e risolvere i problemi più comuni di Calistify.",
+    },
+    terms: {
+      title: "Termini di servizio — Calistify",
+      description:
+        "I termini che valgono quando usi Calistify: cos'è l'app, account, salute e sicurezza, uso accettabile e modifiche.",
+    },
+    privacy: {
+      title: "Informativa sulla privacy — Calistify",
+      description:
+        "Cosa raccoglie Calistify, come vengono usati i dati di allenamento, chi li tratta e come esportarli o cancellarli.",
+    },
+  },
+  help: {
+    label: "Centro assistenza",
+    title: "Come possiamo aiutarti?",
+    subtitle:
+      "Risposte brevi e concrete su sessioni, record personali, albero delle abilità e i tuoi dati.",
+    search: "Cerca nella guida",
+    searchEmpty: "Nessun articolo corrisponde alla ricerca.",
+    topics: "Sfoglia per argomento",
+    allArticles: "Tutti gli articoli",
+    articles: (n: number) => `${n} articoli`,
+    minutes: (n: number) => `${n} min di lettura`,
+    onThisPage: "In questa pagina",
+    helpful: "Questa pagina è stata utile?",
+    yes: "Sì",
+    no: "No",
+    thanks: "Grazie, annotato.",
+    related: "Articoli correlati",
+    previous: "Precedente",
+    next: "Successivo",
+    openTopics: "Sfoglia argomenti",
+    menu: "Argomenti",
+    closeTopics: "Nascondi argomenti",
+    feedback: {
+      yesTitle: "Ottimo! Cosa ha funzionato meglio?",
+      noTitle: "Ci dispiace — cosa ti ha bloccato?",
+      yesOptions: [
+        "La guida ha fatto quello che serviva",
+        "È stato facile trovare l'informazione",
+        "È stato facile capire il prodotto e le funzioni",
+        "La documentazione è aggiornata",
+      ],
+      noOptions: [
+        "La risposta non c'era",
+        "È stato difficile trovarla",
+        "I passaggi non funzionavano",
+        "Mancava qualcosa o era vecchio",
+      ],
+      comment: "(Facoltativo) Vuoi raccontarci qualcosa in più della tua esperienza?",
+      cancel: "Annulla",
+      submit: "Invia feedback",
+      thanksTitle: "Grazie per il tuo feedback!",
+      thanksBody: "Ci aiuta a mantenere utile la guida.",
+    },
   },
   site: {
     backToSite: "Torna al sito",

@@ -11,8 +11,17 @@ import { Navbar } from "@/components/landing/Navbar";
 import { ProgressSection } from "@/components/landing/ProgressSection";
 import { SkillsSection } from "@/components/landing/SkillsSection";
 import { motion } from "framer-motion";
+import { useSeo } from "@/components/Seo";
+import { useLanguage } from "@/i18n";
 
 export default function Landing() {
+  const { dict } = useLanguage();
+  useSeo({
+    title: dict.seo.home.title,
+    description: dict.seo.home.description,
+    path: "/",
+  });
+
   return (
     <motion.div
       initial={{ opacity: 0 }}

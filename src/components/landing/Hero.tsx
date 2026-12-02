@@ -20,7 +20,6 @@ export function Hero() {
   return (
     <section className="relative overflow-hidden">
       <div className="pointer-events-none absolute -top-48 left-1/2 h-[30rem] w-[52rem] -translate-x-1/2 rounded-full bg-primary/10 blur-[130px]" />
-      <div className="surface-grid pointer-events-none absolute inset-0 opacity-70" />
 
       <div className="relative mx-auto grid w-full max-w-6xl gap-14 px-5 pb-20 pt-24 sm:px-8 lg:min-h-svh lg:grid-cols-[1.05fr_1fr] lg:items-center lg:gap-16 lg:pb-28 lg:pt-28">
         {/* Copy */}
